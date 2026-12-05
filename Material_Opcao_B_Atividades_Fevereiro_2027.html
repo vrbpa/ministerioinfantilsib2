@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atividades Mão na Massa · Opção B · Fevereiro 2027</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root { --accent:#1B6B48; --accent-text:#1B6B48; --accent-contrast:#ffffff; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:15px; line-height:1.68; color:#2B2B2B; background:#FAF7F0; margin:0; }
+.container { max-width:1000px; margin:0 auto; padding:24px 20px 60px; }
+@media (max-width:600px){ .container{ font-size:16px; padding:20px 16px 50px; } }
+.barra-topo { background:#1B6B48; color:#fff; font-size:13px; padding:10px 20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.link-verde { color:#1B6B48; text-decoration:none; font-weight:600; font-size:13px; }
+.link-verde:hover, .link-verde:focus-visible { text-decoration:underline; outline:2px solid #1B6B48; outline-offset:2px; }
+.eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.18em; color:#9E9E9E; margin:0; }
+h1.titulo { font-size:26px; font-weight:700; margin:4px 0; }
+.sub-itálico { font-size:14px; font-style:italic; color:#1B6B48; margin:0; }
+.legenda-pequena { font-size:12px; color:#9E9E9E; margin:4px 0 0; }
+.orientacao { background:#FAF7F0; border:1px solid #E8D5A8; border-radius:12px; padding:16px 18px; margin:18px 0 8px; font-size:14px; }
+.orientacao-links { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; margin-top:10px; }
+.indice h2 { font-size:16px; font-weight:700; margin:24px 0 2px; }
+.indice p { font-size:13px; color:#9E9E9E; margin:0 0 12px; }
+.grade-indice { display:grid; gap:10px; grid-template-columns:repeat(4,1fr); }
+@media (max-width:900px){ .grade-indice{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:600px){ .grade-indice{ grid-template-columns:repeat(2,1fr); } }
+.grade-indice a { display:block; padding:12px; background:#FFF; border:1px solid #DDD; border-radius:12px; text-decoration:none; color:#1A1A1A; transition:border-color .15s; }
+.grade-indice a:hover { border-color:#D9A441; }
+.grade-indice a.atual { background:#A67C1A; border-color:#7E5D12; color:#FFFFFF; }
+.grade-indice a:focus-visible { outline:2px solid #1B6B48; outline-offset:2px; }
+.grade-indice .nome-aula { font-size:14px; font-weight:700; display:block; }
+.grade-indice .data-aula { font-size:12px; color:#666; }
+.grade-indice .nome-curto { font-size:11px; display:block; margin-top:2px; }
+.grade-indice a.atual .data-aula { color:#fff; }
+.tag-exclusiva { background:#F6EDE4; color:#8A4B22; border-radius:5px; padding:2px 6px; font-weight:700; font-size:10.5px; margin-left:4px; }
+.grade-indice a.atual .tag-exclusiva { background:#F6EDE4; color:#8A4B22; }
+.aula-secao { display:none; margin-top:20px; }
+.aula-secao.ativa { display:block; }
+.nav { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:13px; padding-bottom:10px; margin-bottom:16px; border-bottom:1px solid #EDEDED; }
+.nav a { color:#1B6B48; text-decoration:none; font-weight:600; }
+.nav a:focus-visible { outline:2px solid #1B6B48; outline-offset:2px; }
+.nav .fim { font-size:12px; color:#9E9E9E; }
+.secao-topo { margin-bottom:14px; }
+.etiqueta-aula { background:#A67C1A; color:#fff; font-size:11px; letter-spacing:.06em; padding:4px 10px; border-radius:6px; text-transform:uppercase; font-weight:700; }
+.etiqueta-exclusiva { background:#A0522D; color:#fff; font-size:11px; padding:4px 8px; border-radius:6px; text-transform:uppercase; font-weight:700; margin-left:6px; }
+.data-turno { font-size:13px; color:#7A7A7A; margin-left:8px; }
+.titulo-aula { font-size:20px; font-weight:700; margin:10px 0 2px; }
+.ref-biblica { font-size:13px; color:#1B6B48; margin:0; }
+.ver-plano { font-size:12px; color:#9E9E9E; margin:4px 0 0; }
+.painel-b { background:#FDF9F0; border:1px solid #E8D5A8; border-radius:12px; padding:18px; }
+.nome-atividade { font-size:18px; font-weight:700; color:#1B6B48; margin:0 0 8px; }
+.etiqueta-tempo { background:#EFE6D2; color:#7A5C1E; font-size:12px; padding:3px 9px; border-radius:6px; margin-right:6px; }
+.etiqueta-faixa { background:#E8F1EC; color:#1B6B48; font-size:12px; padding:3px 9px; border-radius:6px; }
+.imagem-resultado { width:100%; max-width:470px; height:auto; display:block; margin:14px auto 6px; border-radius:10px; border:1px solid #E0D3B4; }
+.aviso-imagem { display:none; background:#F3EAD6; color:#7A5C1E; padding:14px; border-radius:10px; font-size:13px; text-align:center; }
+.legenda-imagem { font-size:12px; color:#9E9E9E; text-align:center; margin:0 0 8px; }
+.bloco-b { background:#FFF; border:1px solid #E5DCC8; border-radius:10px; padding:16px; margin-top:14px; }
+.bloco-b h3 { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#A67C1A; margin:0 0 10px; }
+.bloco-b p { font-size:14px; margin:0 0 8px; }
+.tabela-wrap { overflow-x:auto; }
+.tabela-mat { border-collapse:collapse; width:100%; font-size:13px; }
+.tabela-mat th { font-size:11px; text-transform:uppercase; color:#7A5C1E; text-align:left; padding:7px 8px; border-bottom:1px solid #EFE9DC; }
+.tabela-mat td { padding:7px 8px; border-bottom:1px solid #EFE9DC; }
+.nota-tabela { font-size:12px; font-style:italic; color:#7A7A7A; margin:8px 0 0; }
+.passos { list-style:none; padding:0; margin:0; }
+.passos li { display:flex; gap:10px; align-items:flex-start; margin-bottom:8px; font-size:14px; }
+.marcador-passo { background:#2E8B57; color:#FFF; border-radius:50%; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; width:22px; height:22px; }
+.justificado { text-align:justify; }
+.botoes { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+.btn-ouro { background:#D9A441; color:#3A2C08; border:0; border-radius:8px; padding:10px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+.btn-ouro:focus-visible, .btn-verde:focus-visible { outline:2px solid #1B6B48; outline-offset:2px; }
+.btn-verde { background:#2E8B57; color:#FFF; border:0; border-radius:8px; padding:10px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+.texto-ajuda { font-size:12px; color:#7A7A7A; }
+#compras { margin-top:40px; display:none; }
+#compras.ativa-lista { display:block; }
+.tabela-compras { border-collapse:collapse; width:100%; font-size:13.5px; }
+.tabela-compras th { background:#1B6B48; color:#FFF; font-size:11px; text-transform:uppercase; letter-spacing:.05em; text-align:left; padding:9px 10px; }
+.tabela-compras td { padding:9px 10px; border-bottom:1px solid #E8E8E8; vertical-align:top; }
+.tabela-compras tbody tr:nth-child(even) { background:#FAFAF8; }
+.rodape { text-align:center; font-size:12px; color:#9E9E9E; margin-top:40px; }
+@media print {
+  html, body { background:#fff !important; }
+  body.printing-atividade .barra-topo,
+  body.printing-atividade .cabecalho,
+  body.printing-atividade .orientacao,
+  body.printing-atividade .indice,
+  body.printing-atividade .nav,
+  body.printing-atividade .secao-topo,
+  body.printing-atividade .botoes,
+  body.printing-atividade .rodape,
+  body.printing-atividade #compras,
+  body.printing-atividade .no-print { display:none !important; }
+  body.printing-atividade .container { display:block !important; max-width:none !important; width:auto !important; margin:0 !important; padding:0 !important; }
+  body.printing-atividade .aula-secao { display:none !important; }
+  body.printing-atividade .aula-secao.alvo { display:block !important; }
+  body.printing-atividade .painel-b { background:#FDF9F0 !important; border:1px solid #E8D5A8 !important; border-radius:0 !important; padding:0 !important; margin:0 !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body.printing-atividade .imagem-resultado { display:block !important; width:100% !important; max-width:100% !important; height:auto !important; margin:0 auto 8px !important; }
+  body.printing-atividade .legenda-imagem { display:block !important; }
+  body.printing-atividade .bloco-b { background:#fff !important; border:1px solid #E5DCC8 !important; box-shadow:none !important; break-inside:avoid; page-break-inside:avoid; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body.printing-atividade .imagem-resultado, body.printing-atividade .marcador-passo, body.printing-atividade .etiqueta-tempo { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  body.printing-lista .barra-topo, body.printing-lista .cabecalho, body.printing-lista .orientacao, body.printing-lista .indice, body.printing-lista .nav, body.printing-lista .aula-secao, body.printing-lista .rodape, body.printing-lista .no-print { display:none !important; }
+  body.printing-lista .container { display:block !important; max-width:none !important; padding:0 !important; }
+  body.printing-lista #compras { display:block !important; }
+  body.printing-lista .tabela-compras { width:100% !important; }
+  body.printing-lista .tabela-compras thead { display:table-header-group !important; }
+  body.printing-lista .tabela-compras tr { break-inside:avoid; page-break-inside:avoid; }
+  body.printing-lista .tabela-compras th { background:#1B6B48 !important; color:#fff !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+}
+@page { size: A4 portrait; margin: 14mm; }
+</style>
+</head>
+<body>
+<div class="barra-topo">
+  <span>SIB · Ministério Infantil</span>
+  <span>Atividades Mão na Massa · Fevereiro 2027</span>
+</div>
+
+<div class="container">
+  <header class="cabecalho">
+    <a class="link-verde" href="index.html" title="Plano de Ensino · Fevereiro 2027">← Voltar ao plano de ensino</a>
+    <p class="eyebrow" style="margin-top:12px;">MINISTÉRIO INFANTIL</p>
+    <h1 class="titulo">Atividades Mão na Massa · Opção B</h1>
+    <p class="sub-itálico">Fevereiro 2027 · A igreja: a casa de Deus</p>
+    <p class="legenda-pequena">12 atividades com imagem de referência, material e passo a passo</p>
+  </header>
+
+  <div class="orientacao">
+    <strong>Como usar:</strong> cada atividade aqui é a versão detalhada da atividade descrita no plano de aula. Traz a imagem de como fica pronta, o que comprar com quantidade para uma turma de 12 crianças e o passo a passo. As aulas 3, 6, 9 e 12 são exclusivas da faixa de 3 a 5 anos. As folhas de apoio em A4 ficam no arquivo <strong>Material_Opcao_A_Folhas_Fevereiro_2027.html</strong>.
+    <div class="orientacao-links">
+      <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Abrir as folhas de apoio (Opção A) →</a>
+      <a class="link-verde" href="#compras">Ir para a lista de compras →</a>
+    </div>
+  </div>
+
+  <section class="indice" id="indice">
+    <h2>Atividades</h2>
+    <p>Toque para abrir a atividade da aula.</p>
+    <nav class="grade-indice" aria-label="Índice das atividades">
+      <a href="#aula-1"><span class="nome-aula">Aula 1</span><span class="data-aula">03/02</span><span class="nome-curto">A porta que abre</span></a>
+      <a href="#aula-2"><span class="nome-aula">Aula 2</span><span class="data-aula">07/02</span><span class="nome-curto">A rua da igreja</span></a>
+      <a href="#aula-3"><span class="nome-aula">Aula 3</span><span class="data-aula">07/02</span><span class="tag-exclusiva">3 a 5 anos</span><span class="nome-curto">Bandeira do vamos</span></a>
+      <a href="#aula-4"><span class="nome-aula">Aula 4</span><span class="data-aula">10/02</span><span class="nome-curto">Varal de oração</span></a>
+      <a href="#aula-5"><span class="nome-aula">Aula 5</span><span class="data-aula">14/02</span><span class="nome-curto">Trem das quatro marcas</span></a>
+      <a href="#aula-6"><span class="nome-aula">Aula 6</span><span class="data-aula">14/02</span><span class="tag-exclusiva">3 a 5 anos</span><span class="nome-curto">Cesta de verdade</span></a>
+      <a href="#aula-7"><span class="nome-aula">Aula 7</span><span class="data-aula">17/02</span><span class="nome-curto">Corrente da constância</span></a>
+      <a href="#aula-8"><span class="nome-aula">Aula 8</span><span class="data-aula">21/02</span><span class="nome-curto">O corpo da turma</span></a>
+      <a href="#aula-9"><span class="nome-aula">Aula 9</span><span class="data-aula">21/02</span><span class="tag-exclusiva">3 a 5 anos</span><span class="nome-curto">Painel das mãos</span></a>
+      <a href="#aula-10"><span class="nome-aula">Aula 10</span><span class="data-aula">24/02</span><span class="nome-curto">Corpo de massinha</span></a>
+      <a href="#aula-11"><span class="nome-aula">Aula 11</span><span class="data-aula">28/02</span><span class="nome-curto">Sanfona da família</span></a>
+      <a href="#aula-12"><span class="nome-aula">Aula 12</span><span class="data-aula">28/02</span><span class="tag-exclusiva">3 a 5 anos</span><span class="nome-curto">Coroa da festa</span></a>
+    </nav>
+  </section>
+
+  <!-- AULA 1 -->
+  <section class="aula-secao ativa" id="aula-1">
+    <nav class="nav no-print"><a href="#indice">← Índice</a><a href="#indice">Índice</a><a href="#aula-2">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 1</span><span class="data-turno">03/02 · Quarta, noite</span>
+      <h2 class="titulo-aula">A porta que abre</h2>
+      <p class="ref-biblica">Salmo 122.1</p>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">A porta que abre <span class="etiqueta-tempo">20 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula1_Porta.png" alt="Porta de papel cartão aberta, com a frase Que alegria vir à casa de Deus na capa e desenhos de família e igreja no interior" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula1_Porta.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Papel cartão A4</td><td>1 por criança</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>1 para cada 2 crianças</td></tr>
+          <tr><td>Cola branca</td><td>1 frasco para cada 4</td></tr>
+          <tr><td>Canetinha preta</td><td>1 para cada 4</td></tr>
+          <tr><td>Lápis de cor ou giz de cera</td><td>1 caixa por turma</td></tr>
+          <tr><td>Adesivos e papel colorido</td><td>opcional</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Sem papel cartão, use duas folhas de sulfite coladas. A tesoura pode ser substituída por dobra e vinco feito pelo professor.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Dobre a folha de papel cartão ao meio, formando uma capa de porta.</span></li>
+          <li><span class="marcador-passo">2</span><span>No lado dobrado, recorte uma abertura retangular, deixando uma moldura de dois dedos de largura; o corte no lado dobrado é o que faz a porta abrir.</span></li>
+          <li><span class="marcador-passo">3</span><span>Na capa fechada, escreva "Que alegria vir à casa de Deus" — para os menores, escreva a lápis claro e peça que passem a canetinha por cima.</span></li>
+          <li><span class="marcador-passo">4</span><span>Abra a porta e peça que a criança desenhe dentro o que agradece: a família, a igreja, um amigo, o lanche.</span></li>
+          <li><span class="marcador-passo">5</span><span>Deixe secar e convide cada criança a abrir a própria porta e contar o que desenhou.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Em vez da porta, a mesma ideia vira convite: dobre a cartolina em formato de cartão, escreva o versículo Salmo 122.1 na frente e o horário dos cultos no verso. O passo a passo e a dobra são os mesmos; muda o formato final. Fica pronto em 15 minutos.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A alegria do Salmo 122 começa no convite, e a porta que abre faz a criança viver isso com o corpo: ela fecha, abre e mostra o que está dentro. É diferente de colorir, porque exige dobrar, recortar e decidir o que desenhar.</p>
+        <p class="justificado">Reserve dez minutos para a atividade e cinco para a apresentação: o momento em que cada criança abre a porta e conta o que desenhou é a aplicação da aula acontecendo — não corte essa parte para ganhar tempo.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 2 -->
+  <section class="aula-secao" id="aula-2">
+    <nav class="nav no-print"><a href="#aula-1">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-3">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 2</span><span class="data-turno">07/02 · Domingo, manhã</span>
+      <h2 class="titulo-aula">A rua da igreja</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">A rua da igreja <span class="etiqueta-tempo">25 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula2_Casa.png" alt="Casinha de papelão forrada com papel colorido, com porta e janelas recortadas e desenhos de pessoas na entrada" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula2_Casa.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Caixa de papelão pequena</td><td>1 por dupla (sucata, pedir às famílias)</td></tr>
+          <tr><td>Papel colorido</td><td>2 folhas por dupla</td></tr>
+          <tr><td>Cola branca</td><td>1 frasco para cada 4</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>1 para cada 2</td></tr>
+          <tr><td>Canetinha preta</td><td>1 para cada 4</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Sem caixa, use caixa de sapato, embalagem de leite limpa ou duas folhas de cartolina dobradas.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Forre a caixa com papel colorido, deixando a boca voltada para baixo.</span></li>
+          <li><span class="marcador-passo">2</span><span>Recorte uma porta e duas janelas na frente, com o professor ajudando nos cortes mais duros.</span></li>
+          <li><span class="marcador-passo">3</span><span>Peça que a criança desenhe pessoas na porta e nas janelas, com canetinha.</span></li>
+          <li><span class="marcador-passo">4</span><span>Monte a rua no chão, juntando as casas de todas as duplas.</span></li>
+          <li><span class="marcador-passo">5</span><span>Cada dupla apresenta a sua casa e diz quem mora nela.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Em vez da casinha, desenhar a planta da igreja em folha grande, em grupo, marcando o salão de culto, a sala das crianças, a entrada e a cozinha. Depois comparar as plantas e conversar sobre o que cada espaço faz.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A casa construída pela criança torna concreta a ideia abstrata de "casa de Deus".</p>
+        <p class="justificado">Montar a rua coletiva transforma a sala numa pequena vizinhança, que é a imagem da igreja.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 3 -->
+  <section class="aula-secao" id="aula-3">
+    <nav class="nav no-print"><a href="#aula-2">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-4">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 3</span><span class="data-turno">07/02 · Domingo, noite</span><span class="etiqueta-exclusiva">Somente 3 a 5 anos</span>
+      <h2 class="titulo-aula">Bandeira do vamos</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Bandeira do vamos <span class="etiqueta-tempo">15 min</span><span class="etiqueta-faixa">3 a 5 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula3_Bandeira.png" alt="Bandeirinha de papel presa a um palito, com a palavra VAMOS escrita a canetinha e o desenho de uma igreja" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula3_Bandeira.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Papel A4</td><td>1 por criança</td></tr>
+          <tr><td>Palito de churrasco sem ponta</td><td>1 por criança</td></tr>
+          <tr><td>Fita adesiva</td><td>1 rolo por turma</td></tr>
+          <tr><td>Canetinha grossa</td><td>1 para cada 4</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">O palito pode ser substituído por canudo de papel firme.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Escreva "VAMOS!" no papel com canetinha, ocupando a folha inteira — para os menores, escreva antes a lápis e peça que passem a canetinha por cima.</span></li>
+          <li><span class="marcador-passo">2</span><span>Peça que desenhem a igreja ou a própria família no meio.</span></li>
+          <li><span class="marcador-passo">3</span><span>Cole a borda do papel no palito com fita adesiva, deixando o palito como cabo.</span></li>
+          <li><span class="marcador-passo">4</span><span>Guarde as bandeiras de pé numa caixa até a oração.</span></li>
+          <li><span class="marcador-passo">5</span><span>No momento da oração, todos levantam a bandeira e dizem juntos "Vamos à casa de Deus!".</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">O gesto de levantar a bandeira dá corpo à fala da criança.</p>
+        <p class="justificado">O objeto levado para casa prolonga a aula durante a semana.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 4 -->
+  <section class="aula-secao" id="aula-4">
+    <nav class="nav no-print"><a href="#aula-3">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-5">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 4</span><span class="data-turno">10/02 · Quarta, noite</span>
+      <h2 class="titulo-aula">Varal de oração</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Varal de oração <span class="etiqueta-tempo">20 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula4_Varal.png" alt="Barbante esticado entre duas cadeiras com corações de papel colorido presos por prendedores, cada coração com um nome escrito a canetinha" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula4_Varal.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Barbante</td><td>1 rolo</td></tr>
+          <tr><td>Prendedor de roupa</td><td>1 por criança</td></tr>
+          <tr><td>Corações de papel colorido</td><td>2 por criança</td></tr>
+          <tr><td>Canetinha</td><td>1 para cada 4</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Sem barbante, use fita de tecido, cadarço ou lã. Sem prendedor, dobre a ponta do coração sobre o fio e prenda com fita adesiva.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Estique o barbante entre duas cadeiras, na altura das crianças.</span></li>
+          <li><span class="marcador-passo">2</span><span>Distribua dois corações por criança.</span></li>
+          <li><span class="marcador-passo">3</span><span>Cada uma diz um nome, e o professor escreve, ou a própria criança escreve.</span></li>
+          <li><span class="marcador-passo">4</span><span>Prenda cada coração no varal com o prendedor.</span></li>
+          <li><span class="marcador-passo">5</span><span>No momento da oração, cada criança vai até o varal, toca o seu coração e ora pelo nome que está ali.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Acrescentar um terceiro coração com o nome de alguém que ainda não conhece Jesus, e uma roda em que cada um ora em voz alta pelo seu.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">O varal transforma a oração em algo visível e coletivo.</p>
+        <p class="justificado">Tocar o papel com o nome aumenta o envolvimento da criança no momento de intercessão.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 5 -->
+  <section class="aula-secao" id="aula-5">
+    <nav class="nav no-print"><a href="#aula-4">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-6">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 5</span><span class="data-turno">14/02 · Domingo, manhã</span>
+      <h2 class="titulo-aula">Trem das quatro marcas</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Trem das quatro marcas <span class="etiqueta-tempo">25 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula5_Trem.png" alt="Trem feito com quatro rolos de papel higiênico encapados com papel colorido, cada um com um símbolo desenhado: Bíblia, pão, mãos e amigos" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula5_Trem.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Rolo de papel higiênico vazio</td><td>4 por criança (sucata)</td></tr>
+          <tr><td>Papel colorido</td><td>2 folhas por criança</td></tr>
+          <tr><td>Cola branca</td><td>1 frasco para cada 4</td></tr>
+          <tr><td>Canetinha preta</td><td>1 para cada 4</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Os rolos podem ser substituídos por copos de papel virados de cabeça para baixo, ou por caixinhas de remédio vazias.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Encape cada rolo com uma tira de papel colorido, colando a sobra para dentro.</span></li>
+          <li><span class="marcador-passo">2</span><span>Em cada rolo, desenhe um símbolo: Bíblia, pão, mãos e dois amigos.</span></li>
+          <li><span class="marcador-passo">3</span><span>Cole os quatro rolos em fila, um ao lado do outro, com uma tira de papel unindo a base.</span></li>
+          <li><span class="marcador-passo">4</span><span>Faça uma chaminé de papel no primeiro rolo.</span></li>
+          <li><span class="marcador-passo">5</span><span>Cada criança apresenta o seu trem, nomeando as quatro marcas em voz alta.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Em vez do trem individual, dividir em quatro grupos; cada grupo monta um cartaz grande sobre uma das marcas, com exemplos práticos de como viver aquilo na igreja hoje.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A sequência física dos vagões ajuda a memorizar a lista das quatro marcas.</p>
+        <p class="justificado">Nomear em voz alta ao apresentar fixa o conteúdo melhor que copiar do quadro.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 6 -->
+  <section class="aula-secao" id="aula-6">
+    <nav class="nav no-print"><a href="#aula-5">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-7">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 6</span><span class="data-turno">14/02 · Domingo, noite</span><span class="etiqueta-exclusiva">Somente 3 a 5 anos</span>
+      <h2 class="titulo-aula">Cesta de verdade</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Cesta de verdade <span class="etiqueta-tempo">20 min</span><span class="etiqueta-faixa">3 a 5 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula6_Cesta.png" alt="Cestinha feita com prato de papel dobrado ao meio, alça de barbante e figuras de revista coladas por uma criança" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula6_Cesta.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Prato de papel fundo</td><td>1 por criança</td></tr>
+          <tr><td>Barbante</td><td>1 rolo por turma</td></tr>
+          <tr><td>Cola</td><td>1 frasco para cada 4</td></tr>
+          <tr><td>Recortes de revista</td><td>1 envelope por dupla</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Sem prato de papel, use cartolina dobrada em forma de cesta. Sem revista, peça que as crianças desenhem o que querem repartir.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Dobre o prato de papel ao meio.</span></li>
+          <li><span class="marcador-passo">2</span><span>Grampeie ou cole as bordas, deixando a boca aberta em cima.</span></li>
+          <li><span class="marcador-passo">3</span><span>Cole uma alça de barbante nas laterais.</span></li>
+          <li><span class="marcador-passo">4</span><span>Peça que a criança escolha e cole figuras de coisas boas para repartir.</span></li>
+          <li><span class="marcador-passo">5</span><span>Encerre partilhando um lanche simples entre a turma, cada um com a sua cesta na frente.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A cesta feita pela própria criança dá um lugar concreto para a ideia de partilha.</p>
+        <p class="justificado">O lanche partilhado no fim transforma o ensino em experiência, que nessa idade é o que fica.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 7 -->
+  <section class="aula-secao" id="aula-7">
+    <nav class="nav no-print"><a href="#aula-6">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-8">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 7</span><span class="data-turno">17/02 · Quarta, noite</span>
+      <h2 class="titulo-aula">Corrente da constância</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Corrente da constância <span class="etiqueta-tempo">20 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula7_Corrente.png" alt="Corrente feita com tiras de papel colorido entrelaçadas em elos, cada elo com um compromisso escrito a canetinha" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula7_Corrente.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Tiras de papel colorido já cortadas</td><td>7 por criança</td></tr>
+          <tr><td>Cola branca ou grampeador</td><td>1 para cada 4 crianças</td></tr>
+          <tr><td>Canetinha</td><td>1 para cada 4</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Corte as tiras com antecedência, com 20 cm por 3 cm. Se não houver papel colorido, use folhas de revista ou jornal.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Distribua sete tiras para cada criança.</span></li>
+          <li><span class="marcador-passo">2</span><span>Cada uma escreve um compromisso simples em cada tira, com ajuda do professor para os menores.</span></li>
+          <li><span class="marcador-passo">3</span><span>Feche a primeira tira em círculo, colando ou grampeando as pontas.</span></li>
+          <li><span class="marcador-passo">4</span><span>Passe a segunda tira por dentro do primeiro elo e feche, e assim por diante.</span></li>
+          <li><span class="marcador-passo">5</span><span>Una os elos de todas as crianças numa corrente única, pendure na sala e acrescente um elo por domingo.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Cada criança faz a sua corrente individual, com os sete dias da semana, e leva para casa para marcar o que cumpriu. Peça que tragam na aula seguinte.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A corrente dá forma visível à ideia abstrata de constância, porque cada elo só existe depois de um dia cumprido.</p>
+        <p class="justificado">A corrente coletiva mostra que a perseverança de cada um sustenta a da turma, que é a imagem de Atos 2.42.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 8 -->
+  <section class="aula-secao" id="aula-8">
+    <nav class="nav no-print"><a href="#aula-7">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-9">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 8</span><span class="data-turno">21/02 · Domingo, manhã</span>
+      <h2 class="titulo-aula">O corpo da turma</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">O corpo da turma <span class="etiqueta-tempo">25 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula8_Corpo.png" alt="Contorno de corpo humano em papel pardo com mãos de papel colorido coladas dentro e nomes escritos em cada mão" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula8_Corpo.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Papel pardo</td><td>2 metros</td></tr>
+          <tr><td>Canetinha grossa</td><td>2 unidades</td></tr>
+          <tr><td>Papel colorido</td><td>2 folhas por criança</td></tr>
+          <tr><td>Cola branca</td><td>1 frasco para cada 4</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>1 para cada 2</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Se não houver papel pardo, use o verso de três cartolinas coladas com fita adesiva.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Estenda o papel pardo no chão da sala.</span></li>
+          <li><span class="marcador-passo">2</span><span>Deite uma criança sobre o papel e contorne o corpo inteiro com canetinha grossa, com as outras ajudando a segurar.</span></li>
+          <li><span class="marcador-passo">3</span><span>Cada criança contorna a própria mão no papel colorido e recorta, com ajuda nos menores.</span></li>
+          <li><span class="marcador-passo">4</span><span>Cole as mãos dentro do corpo grande, espalhadas pelo tronco e pelos braços.</span></li>
+          <li><span class="marcador-passo">5</span><span>Escreva o nome de cada um dentro da sua mão e fixe o painel na parede da sala.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Dentro de cada mão, cada criança escreve também o que faz bem e onde pode servir na igreja. Depois, leiam 1 Coríntios 12.14 e conversem sobre o que faltaria no corpo se uma daquelas mãos não estivesse ali.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">Ver o próprio corpo no contorno coletivo dá concretude à metáfora de Paulo, que de outro modo fica abstrata para a criança.</p>
+        <p class="justificado">O painel que permanece na parede permite retomar a imagem em todas as aulas seguintes do mês.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 9 -->
+  <section class="aula-secao" id="aula-9">
+    <nav class="nav no-print"><a href="#aula-8">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-10">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 9</span><span class="data-turno">21/02 · Domingo, noite</span><span class="etiqueta-exclusiva">Somente 3 a 5 anos</span>
+      <h2 class="titulo-aula">Painel das mãos que ajudam</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Painel das mãos que ajudam <span class="etiqueta-tempo">15 min</span><span class="etiqueta-faixa">3 a 5 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula9_PainelMaos.png" alt="Painel de papel pardo com várias mãos de papel colorido recortadas e coladas, cada uma com uma frase escrita a canetinha" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula9_PainelMaos.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Papel colorido</td><td>1 folha por criança</td></tr>
+          <tr><td>Papel pardo</td><td>1 metro para o painel</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>1 para cada 2 crianças</td></tr>
+          <tr><td>Cola branca</td><td>1 frasco para cada 4 crianças</td></tr>
+          <tr><td>Canetinha</td><td>2 unidades</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">A mão pode ser contornada no verso de uma folha de revista, se faltar papel colorido.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Distribua uma folha colorida para cada criança.</span></li>
+          <li><span class="marcador-passo">2</span><span>Contorne a mão de cada uma — ou peça que ela mesma contorne a própria mão, se conseguir.</span></li>
+          <li><span class="marcador-passo">3</span><span>Recorte com ajuda, respeitando o contorno.</span></li>
+          <li><span class="marcador-passo">4</span><span>O professor escreve na mão uma forma concreta de ajudar: guardar o material, receber um amigo, cantar, orar.</span></li>
+          <li><span class="marcador-passo">5</span><span>Cole todas as mãos no painel de papel pardo e convide cada criança a mostrar a sua e contar o que está escrito.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A mão recortada é o próprio corpo da criança no painel, o que torna literal a frase de Paulo sobre ser membro do corpo.</p>
+        <p class="justificado">A frase ditada ao professor transforma a criança em sujeito que já serve, não em alguém que um dia vai servir.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 10 -->
+  <section class="aula-secao" id="aula-10">
+    <nav class="nav no-print"><a href="#aula-9">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-11">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 10</span><span class="data-turno">24/02 · Quarta, noite</span>
+      <h2 class="titulo-aula">Corpo de massinha</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Corpo de massinha <span class="etiqueta-tempo">25 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula10_Massinha.png" alt="Corpo humano montado com massinha de modelar em partes separadas, sobre uma mesa de sala de aula" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula10_Massinha.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Massinha de modelar</td><td>1 pote grande para cada 3 crianças (reutilizável)</td></tr>
+          <tr><td>Palito de churrasco sem ponta</td><td>2 por dupla, como apoio</td></tr>
+          <tr><td>Tampinha de garrafa</td><td>2 por dupla, como base</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">A massinha pode ser feita em casa com farinha, sal, água e óleo. Guarde em saco fechado para reaproveitar em outros meses.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Divida a massinha entre as duplas e peça que cada uma faça um corpo com as partes separadas, sem grudar.</span></li>
+          <li><span class="marcador-passo">2</span><span>Nomeie cada parte em voz alta: cabeça, braço, mão, perna, pé, olho, boca.</span></li>
+          <li><span class="marcador-passo">3</span><span>Peça que troquem uma parte com outra dupla — o braço pode ir para o corpo do colega.</span></li>
+          <li><span class="marcador-passo">4</span><span>Mostre que o corpo fica estranho e incompleto quando falta uma parte ou quando uma parte não é do tamanho.</span></li>
+          <li><span class="marcador-passo">5</span><span>Leiam 1 Coríntios 12.21 juntos e desmontem a massinha guardando em saco fechado.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Cada dupla monta dois corpos — um com todas as partes e outro com uma parte faltando — e depois escreve uma frase explicando por que o corpo incompleto não funciona. Compare as frases da turma.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A troca de partes entre duplas torna física a ideia de que cada membro é necessário, algo que a criança entende no corpo antes de entender na doutrina.</p>
+        <p class="justificado">A massinha sendo desmontada e guardada ensina que o corpo de Cristo se recompõe a cada encontro, sem desperdício de material.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 11 -->
+  <section class="aula-secao" id="aula-11">
+    <nav class="nav no-print"><a href="#aula-10">← Aula anterior</a><a href="#indice">Índice</a><a href="#aula-12">Próxima aula →</a></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 11</span><span class="data-turno">28/02 · Domingo, manhã</span>
+      <h2 class="titulo-aula">Sanfona da família de Deus</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Sanfona da família de Deus <span class="etiqueta-tempo">20 min</span><span class="etiqueta-faixa">3 a 5 e 6 a 10 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula11_Sanfona.png" alt="Papel dobrado em sanfona com quatro painéis, cada um com um desenho de família, igreja, amigos e coração, e um nome escrito embaixo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula11_Sanfona.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Papel A4</td><td>1 por criança</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>1 para cada 2 crianças</td></tr>
+          <tr><td>Cola branca</td><td>1 frasco para cada 4</td></tr>
+          <tr><td>Canetinha e lápis de cor</td><td>1 conjunto por turma</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Se não houver A4, use o verso de uma folha já usada ou papel de caderno. A dobra pode ser feita pelo professor com antecedência.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Dobre a folha em sanfona de quatro partes iguais, marcando bem o vinco.</span></li>
+          <li><span class="marcador-passo">2</span><span>Em cada painel, peça que a criança desenhe um grupo: a família de casa, a igreja, os amigos da sala, e um coração ou a cruz.</span></li>
+          <li><span class="marcador-passo">3</span><span>Embaixo de cada desenho, escreva com a criança o nome do grupo ou o nome das pessoas.</span></li>
+          <li><span class="marcador-passo">4</span><span>Abra e feche a sanfona algumas vezes para mostrar como a história aparece e desaparece.</span></li>
+          <li><span class="marcador-passo">5</span><span>Peça que cada uma apresente a sua sanfona à turma, dizendo quem está em cada painel.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Se a turma for de 6 a 10 anos</h3>
+        <p>Acrescentar um quinto painel em branco para "quem eu quero convidar para a família de Deus", com o nome de alguém que a criança gostaria de trazer à igreja. Retomar Efésios 2.19 no fechamento.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A sanfona mostra que a família de Deus não cabe num só lugar, porque aparece em painéis diferentes da vida da criança, e o movimento de abrir e fechar prende a atenção de quem ainda não lê.</p>
+        <p class="justificado">O painel em branco transforma a criança em quem convida, não apenas em quem é convidada, o que é a aplicação natural de Efésios 2.19.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 12 -->
+  <section class="aula-secao" id="aula-12">
+    <nav class="nav no-print"><a href="#aula-11">← Aula anterior</a><a href="#indice">Índice</a><span class="fim">Fim das atividades de fevereiro</span></nav>
+    <div class="secao-topo">
+      <span class="etiqueta-aula">Aula 12</span><span class="data-turno">28/02 · Domingo, noite</span><span class="etiqueta-exclusiva">Somente 3 a 5 anos</span>
+      <h2 class="titulo-aula">Coroa da festa</h2>
+      <p class="ver-plano">Ver plano completo em <a class="link-verde" href="index.html">index.html</a> · folhas da aula em <a class="link-verde" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Material_Opcao_A_Folhas_Fevereiro_2027.html</a></p>
+    </div>
+    <div class="painel-b">
+      <h3 class="nome-atividade">Coroa da festa <span class="etiqueta-tempo">20 min</span><span class="etiqueta-faixa">3 a 5 anos</span></h3>
+      <img class="imagem-resultado" src="Atividade_Aula12_Coroa.png" alt="Coroa de papel branco com cinco pontas, a frase Sou da família de Deus escrita a canetinha e adesivos coloridos" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div class="aviso-imagem">Coloque o arquivo Atividade_Aula12_Coroa.png na mesma pasta desta página.</div>
+      <p class="legenda-imagem">Foto de referência de como fica pronta. O resultado das crianças é mais simples — e está tudo bem.</p>
+      <div class="bloco-b">
+        <h3>O que comprar</h3>
+        <div class="tabela-wrap"><table class="tabela-mat"><thead><tr><th>Material</th><th>Quantidade</th></tr></thead><tbody>
+          <tr><td>Cartolina ou papel cartão</td><td>1 folha por criança</td></tr>
+          <tr><td>Adesivos variados</td><td>1 cartela para cada 3 crianças</td></tr>
+          <tr><td>Fita adesiva ou cola</td><td>1 para cada 4</td></tr>
+          <tr><td>Canetinha grossa</td><td>1 para cada 4</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>1 para cada 2 crianças, para uso do professor</td></tr>
+        </tbody></table></div>
+        <p class="nota-tabela">Sem cartolina, use duas tiras de sulfite coladas, ou uma tira de papel de presente. A coroa pode ser montada pelo professor com antecedência e apenas decorada pelas crianças.</p>
+      </div>
+      <div class="bloco-b">
+        <h3>Passo a passo</h3>
+        <ol class="passos">
+          <li><span class="marcador-passo">1</span><span>Corte uma tira de cartolina com 8 cm de altura e comprimento suficiente para a cabeça de cada criança.</span></li>
+          <li><span class="marcador-passo">2</span><span>Recorte as pontas triangulares na borda superior, deixando cinco pontas.</span></li>
+          <li><span class="marcador-passo">3</span><span>Escreva a frase "Sou da família de Deus" com o professor, ou peça que a criança passe a canetinha por cima do que foi escrito a lápis.</span></li>
+          <li><span class="marcador-passo">4</span><span>Distribua adesivos e peça que decorem as pontas e a faixa.</span></li>
+          <li><span class="marcador-passo">5</span><span>Feche a coroa no tamanho da cabeça com fita adesiva, coloque em cada criança e usem a coroa na oração final, cantando juntos.</span></li>
+        </ol>
+      </div>
+      <div class="bloco-b">
+        <h3>Por que esta atividade funciona</h3>
+        <p class="justificado">A coroa vestida faz a criança ocupar fisicamente o lugar de quem pertence, e o fechamento em festa associa o mês inteiro a uma memória alegre, que é o que fica nessa idade.</p>
+        <p class="justificado">A frase escrita na faixa, à altura dos olhos de quem lê, repete o conteúdo sem depender de leitura.</p>
+      </div>
+      <div class="botoes no-print">
+        <button type="button" class="btn-ouro" onclick="imprimirAtividade()">Imprimir esta atividade</button>
+        <span class="texto-ajuda">Sai em cores, com a imagem de referência.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA DE COMPRAS -->
+  <section id="compras">
+    <nav class="nav no-print"><a href="#indice">← Voltar às atividades</a><a href="index.html" title="Plano de Ensino · Fevereiro 2027">Voltar ao plano de ensino</a></nav>
+    <h2 class="titulo-aula">Lista de compras do mês</h2>
+    <p class="texto-ajuda">Vale para todas as atividades da Opção B. Quantidades para uma turma de 12 crianças.</p>
+    <div class="botoes no-print">
+      <button type="button" class="btn-verde" onclick="imprimirLista()">Imprimir a lista</button>
+    </div>
+    <div class="tabela-wrap">
+      <table class="tabela-compras">
+        <thead><tr><th>Material</th><th>Quantidade</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Papel cartão A4 ou cartolina</td><td>24 folhas</td><td>2 por criança</td></tr>
+          <tr><td>Papel colorido</td><td>200 folhas</td><td>recorte e colagem</td></tr>
+          <tr><td>Papel A4 sulfite</td><td>100 folhas</td><td>atividades e folhas extras</td></tr>
+          <tr><td>Papel pardo</td><td>4 metros</td><td>painéis das aulas 8 e 9</td></tr>
+          <tr><td>Prato de papel fundo</td><td>12 unidades</td><td>aula 6</td></tr>
+          <tr><td>Palito de churrasco sem ponta</td><td>12 unidades</td><td>aulas 3 e 8</td></tr>
+          <tr><td>Barbante</td><td>1 rolo</td><td>aulas 4 e 6</td></tr>
+          <tr><td>Prendedor de roupa</td><td>12 unidades</td><td>aula 4</td></tr>
+          <tr><td>Rolo de papel higiênico vazio</td><td>50 unidades</td><td>sucata, juntar no mês anterior</td></tr>
+          <tr><td>Caixa de papelão pequena</td><td>6 unidades</td><td>sucata, pedir às famílias</td></tr>
+          <tr><td>Massinha de modelar</td><td>5 potes grandes</td><td>reutilizável</td></tr>
+          <tr><td>Tinta guache ou canetinha grossa</td><td>2 caixas</td><td>acabamento</td></tr>
+          <tr><td>Adesivos variados</td><td>3 cartelas</td><td>aulas 1 e 12</td></tr>
+          <tr><td>Fita adesiva</td><td>2 rolos</td><td>aulas 3 e 12</td></tr>
+          <tr><td>Cola branca</td><td>4 frascos</td><td>uso coletivo</td></tr>
+          <tr><td>Tesoura sem ponta</td><td>6 unidades</td><td>uso coletivo, permanente</td></tr>
+          <tr><td>Lápis de cor e giz de cera</td><td>3 caixas</td><td>uso coletivo, permanente</td></tr>
+          <tr><td>Revistas usadas</td><td>10 unidades</td><td>recorte, sucata</td></tr>
+          <tr><td>Grampeador e grampos</td><td>1 unidade</td><td>aulas 6 e 7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota-tabela">Preços não são estimados aqui porque variam por região e por fornecedor. Confirme na papelaria local antes de fechar a compra.</p>
+    <p class="nota-tabela">Os itens marcados como sucata podem ser pedidos às famílias com duas semanas de antecedência.</p>
+  </section>
+
+  <footer class="rodape">SIB · Ministério Infantil · Segunda Igreja Batista de Rondonópolis/MT</footer>
+</div>
+
+<script>
+var MODOS = ['printing-atividade','printing-lista'];
+function limparImpressao(){
+  MODOS.forEach(function(c){ document.body.classList.remove(c); });
+  document.querySelectorAll('.aula-secao').forEach(function(s){ s.classList.remove('alvo'); });
+}
+function imprimirAtividade(){
+  limparImpressao();
+  var ativa = document.querySelector('.aula-secao.ativa');
+  if (!ativa) return;
+  ativa.classList.add('alvo');
+  document.body.classList.add('printing-atividade');
+  setTimeout(function(){ window.print(); }, 90);
+  setTimeout(limparImpressao, 2500);
+}
+function imprimirLista(){
+  limparImpressao();
+  document.body.classList.add('printing-lista');
+  setTimeout(function(){ window.print(); }, 90);
+  setTimeout(limparImpressao, 2500);
+}
+function mostrarAula(n){
+  var sec = document.getElementById('aula-' + n);
+  var compras = document.getElementById('compras');
+  if (compras) compras.classList.remove('ativa-lista');
+  if (!sec) return;
+  document.querySelectorAll('.aula-secao').forEach(function(s){ s.classList.remove('ativa'); });
+  sec.classList.add('ativa');
+  document.querySelectorAll('.grade-indice a').forEach(function(a){
+    a.classList.toggle('atual', a.getAttribute('href') === '#aula-' + n);
+  });
+  window.scrollTo(0, 0);
+}
+function mostrarCompras(){
+  document.querySelectorAll('.aula-secao').forEach(function(s){ s.classList.remove('ativa'); });
+  document.getElementById('compras').classList.add('ativa-lista');
+  document.querySelectorAll('.grade-indice a').forEach(function(a){ a.classList.remove('atual'); });
+  window.scrollTo(0, 0);
+}
+function aulaDoHash(){
+  var m = (location.hash || '').match(/^#aula-(\d+)$/);
+  return m ? parseInt(m[1], 10) : 1;
+}
+function rotear(){
+  if (location.hash === '#compras') { mostrarCompras(); return; }
+  if (location.hash === '#indice' || location.hash === '') {
+    if (location.hash === '#indice') { document.getElementById('indice').scrollIntoView(); }
+    mostrarAula(aulaDoHash());
+    return;
+  }
+  mostrarAula(aulaDoHash());
+}
+document.addEventListener('DOMContentLoaded', rotear);
+window.addEventListener('hashchange', rotear);
+window.addEventListener('afterprint', limparImpressao);
+</script>
+</body>
+</html>
