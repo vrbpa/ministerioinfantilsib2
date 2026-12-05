@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ensino · Fevereiro 2027 · Ministério Infantil</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
+
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
+        } else {
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
+          }
+          out.push(row);
+        }
+        return out;
+      }
+    };
+    return mock;
+  }
+
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
+
+</script>
+<style>
+:root {
+  --accent: #1B6B48;
+  --accent-text: #1B6B48;
+  --accent-contrast: #ffffff;
+  --verde: #1B6B48;
+  --verde2: #2E8B57;
+  --dourado: #D9A441;
+  --creme: #FAF7F0;
+  --texto: #2B2B2B;
+  --cinza: #9E9E9E;
+  --borda: #DDDDDD;
+  --terracota: #A0522D;
+}
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+  background: var(--creme);
+  color: var(--texto);
+  margin: 0;
+}
+.container { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
+.barra-topo {
+  background: var(--verde); color: #fff; font-size: 13px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 20px; flex-wrap: wrap; gap: 6px;
+}
+.capa-wrap {
+  height: 3cm; border-radius: 14px; margin-bottom: 12px; overflow: hidden;
+  background: linear-gradient(135deg, #1B6B48, #2E8B57 60%, #D9A441);
+}
+.capa-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+@media (max-width: 640px) { .capa-wrap { height: 2.5cm; } }
+.cabecalho { text-align: center; margin: 18px 0 22px; }
+.cabecalho .eyebrow-m { font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--cinza); margin: 0; }
+.cabecalho h1 { font-size: 26px; font-weight: 700; margin: 6px 0; color: var(--texto); }
+.cabecalho .lema { font-size: 14px; font-style: italic; color: var(--verde); margin: 0; }
+.cabecalho .faixas { font-size: 12px; color: var(--cinza); margin: 6px 0 0; }
+
+.abas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 22px; }
+.abas button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 10px 6px; border-radius: 10px; border: 1px solid var(--borda);
+  background: #fff; color: #4A4A4A; font-size: 12px; min-height: 62px; cursor: pointer;
+  font-family: inherit; text-align: center; transition: background .15s, color .15s;
+}
+.abas button svg { width: 20px; height: 20px; }
+.abas button.ativa { background: var(--verde); border-color: #144F35; color: #fff; }
+.abas button:focus-visible, .btn-aula:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--verde2); outline-offset: 2px;
+}
+@media (max-width: 900px) { .abas { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 600px) { .abas { grid-template-columns: repeat(2, 1fr); } }
+
+.painel { display: none; }
+.painel.ativo { display: block; }
+.painel h2.titulo-painel { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.painel p.sub { font-size: 13px; color: var(--cinza); margin: 0 0 16px; }
+.par { text-align: justify; margin: 0 0 14px; }
+
+.cartao-lider {
+  background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 20px;
+  display: flex; gap: 18px; margin-bottom: 18px;
+}
+.avatar {
+  position: relative; width: 96px; height: 96px; flex: 0 0 96px; border-radius: 50%;
+  border: 3px solid var(--verde2); overflow: hidden; background: var(--verde2);
+}
+.avatar .iniciais {
+  position: absolute; inset: 0; z-index: 0; display: flex; align-items: center;
+  justify-content: center; color: #fff; font-weight: 700; font-size: 28px;
+}
+.avatar img {
+  position: relative; z-index: 2; object-fit: cover; object-position: center top;
+  border-radius: 50%; width: 100%; height: 100%; display: block;
+}
+@media (max-width: 640px) {
+  .avatar { width: 76px; height: 76px; flex-basis: 76px; }
+  .cartao-lider { flex-direction: column; }
+}
+.cartao-lider .corpo { flex: 1; }
+.cartao-lider .titulo-lider { font-weight: 700; font-size: 15px; color: var(--verde); margin: 0 0 8px; }
+.cartao-lider .assinatura { font-weight: 700; margin: 8px 0 0; }
+
+.aviso {
+  background: #FDF6E7; border: 1px solid #E8D5A8; border-radius: 10px;
+  padding: 12px 14px; font-size: 13px; color: #7A5C1E; margin-bottom: 16px;
+}
+.botoes-impressao { margin-bottom: 14px; }
+.btn-imprimir {
+  background: var(--verde2); color: #fff; border-radius: 10px; padding: 10px 18px;
+  font-size: 14px; font-weight: 700; border: 0; cursor: pointer; font-family: inherit;
+}
+.dica-imprimir { font-size: 12px; color: var(--cinza); margin: 6px 0 0; }
+
+.grade-aulas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+@media (max-width: 900px) { .grade-aulas { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .grade-aulas { grid-template-columns: repeat(2, 1fr); } }
+.btn-aula {
+  position: relative; background: #fff; color: #1A1A1A; border: 1px solid var(--borda);
+  border-radius: 12px; padding: 12px 10px; min-height: 68px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+  font-family: inherit; text-align: center;
+}
+.btn-aula .n { font-weight: 700; font-size: 14px; }
+.btn-aula .d { font-size: 12px; color: #666; }
+.btn-aula.ativa { background: var(--verde); border-color: #144F35; color: #fff; }
+.btn-aula.ativa .n, .btn-aula.ativa .d { color: #fff; }
+.btn-aula.ativa .d { color: #fff; }
+.selo-faixa {
+  position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--terracota); color: #fff; font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.cartao-aula { display: none; background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 24px; }
+.cartao-aula.ativa { display: block; }
+.cab-aula { border-bottom: 1px solid #E8E8E8; padding-bottom: 14px; margin-bottom: 20px; }
+.cab-aula .linha { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.etiqueta-aula {
+  background: var(--verde); color: #fff; font-size: 11px; letter-spacing: .06em;
+  padding: 4px 10px; border-radius: 6px; text-transform: uppercase; font-weight: 700;
+}
+.etiqueta-exc {
+  background: var(--terracota); color: #fff; font-size: 11px; padding: 4px 8px;
+  border-radius: 6px; font-weight: 700; text-transform: uppercase;
+}
+.data-aula { font-size: 13px; color: #7A7A7A; }
+.cab-aula h3 { font-size: 20px; font-weight: 700; margin: 0; }
+.item { margin-bottom: 20px; border-bottom: 1px solid #F0F0F0; padding-bottom: 18px; }
+.item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.rotulo {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--verde); display: block; margin-bottom: 8px;
+}
+.rotulo::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; background: #D9A441;
+  transform: rotate(45deg); margin-right: 7px; vertical-align: middle;
+}
+.citacao {
+  display: inline-block; background: #F1F7F3; border-left: 3px solid #2E8B57;
+  padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; color: var(--verde);
+}
+.bloco-bege {
+  background: #FAF7F0; border: 1px solid #EDE6D6; border-left: 4px solid #D9A441;
+  border-radius: 10px; padding: 16px 18px; margin-bottom: 18px;
+}
+.bloco-bege .rotulo { color: #5C7A3F; }
+.bloco-bege .rotulo::before { background: #D9A441; }
+.etiqueta-faixa {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
+  border-radius: 20px; color: #fff; margin-bottom: 5px;
+}
+.faixa-35 { background: var(--verde); }
+.faixa-610 { background: var(--verde2); }
+.bloco-bege p, .item p { margin: 0 0 14px 0; }
+.bloco-bege p:last-child, .item p:last-child { margin-bottom: 0; }
+.bloco-material {
+  background: var(--creme); border: 1px solid #E8D5A8; border-radius: 12px; padding: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 22px;
+}
+.bloco-material strong { font-size: 15px; display: block; }
+.bloco-material .desc { font-size: 13px; color: #555; }
+.bloco-material .links { display: flex; gap: 10px; flex-wrap: wrap; }
+.link-botao {
+  text-decoration: none; border-radius: 10px; padding: 11px 16px; font-size: 13px;
+  font-weight: 700; display: inline-block;
+}
+.lb-a { background: var(--verde2); color: #fff; }
+.lb-b { background: var(--dourado); color: #3A2C08; }
+.nota-exc { font-size: 11.5px; color: #7A7A7A; margin-top: 8px; width: 100%; }
+
+.titulo-sec { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.sub-sec { font-size: 13px; color: var(--cinza); margin: 0 0 16px; }
+.par-just { text-align: justify; margin: 0 0 14px; }
+.par-just strong { color: var(--texto); }
+
+.barra-cron { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.tabela-wrap { overflow-x: auto; }
+.tabela-cronograma {
+  width: 100%; min-width: 760px; border-collapse: collapse; table-layout: fixed;
+  font-size: 13px; background: #fff; border: 1px solid var(--borda);
+}
+.tabela-cronograma th {
+  background: var(--verde); color: #fff; font-size: 11px; text-transform: uppercase;
+  padding: 11px 10px; text-align: left;
+}
+.tabela-cronograma td {
+  padding: 10px; border-bottom: 1px solid #ECECEC; vertical-align: top; color: var(--texto);
+}
+.tabela-cronograma tbody tr:nth-child(even) { background: #FAFAF8; }
+.tabela-cronograma td:first-child { text-align: center; font-weight: 700; color: var(--verde); width: 48px; }
+.tabela-cronograma th:nth-child(1) { width: 48px; }
+.tabela-cronograma th:nth-child(2) { width: 88px; }
+.tabela-cronograma th:nth-child(3) { width: 130px; }
+.tabela-cronograma th:nth-child(4) { width: 32%; }
+.tabela-cronograma th:nth-child(5) { width: 22%; }
+.tabela-cronograma th:nth-child(6) { width: 110px; }
+.tabela-cronograma td:nth-child(2), .tabela-cronograma td:nth-child(3),
+.tabela-cronograma td:nth-child(6) { white-space: nowrap; }
+.tag-exclusiva {
+  background: #F6EDE4; color: #8A4B22; border-radius: 6px; padding: 2px 7px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.cronograma-cards { display: none; }
+.cron-card {
+  background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 14px;
+}
+.cron-card .selo {
+  display: inline-block; background: #F1F7F3; color: var(--verde); font-size: 12px;
+  font-weight: 700; padding: 3px 9px; border-radius: 20px; margin-bottom: 6px;
+}
+.cron-card h4 { font-size: 14px; font-weight: 700; margin: 4px 0; }
+.cron-card p { font-size: 12px; color: var(--cinza); margin: 0; }
+.nota-cron { font-size: 12px; font-style: italic; color: var(--cinza); margin: 12px 0 0; }
+
+@media screen and (max-width: 900px) {
+  .tabela-wrap { display: none; }
+  .cronograma-cards { display: grid; gap: 10px; }
+}
+
+.cartao-conclusao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 22px; }
+.cartao-conclusao p { text-align: justify; margin: 0 0 14px; }
+.assin-conc { text-align: right; font-style: italic; margin: 6px 0 0; font-size: 14px; }
+
+.cartoes-mat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 26px; }
+@media (max-width: 640px) { .cartoes-mat { grid-template-columns: 1fr; } }
+.cartao-mat {
+  background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 18px;
+  border-left: 4px solid var(--verde2);
+}
+.cartao-mat.b { border-left-color: var(--dourado); }
+.cartao-mat .etq { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--verde2); }
+.cartao-mat.b .etq { color: #A67C1A; }
+.cartao-mat h3 { font-size: 17px; font-weight: 700; margin: 6px 0; }
+.cartao-mat p { font-size: 14px; margin: 0 0 14px; }
+.btn-mat {
+  display: inline-block; text-decoration: none; border-radius: 9px; padding: 11px 16px;
+  font-size: 13px; font-weight: 700; background: var(--verde2); color: #fff;
+}
+.cartao-mat.b .btn-mat { background: var(--dourado); color: #3A2C08; }
+.grade-atalhos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 900px) { .grade-atalhos { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .grade-atalhos { grid-template-columns: repeat(2, 1fr); } }
+.atalho {
+  background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 12px;
+}
+.atalho .nome { font-size: 14px; font-weight: 700; margin: 0; }
+.atalho .data { font-size: 12px; color: #666; margin: 0 0 6px; }
+.atalho .links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; }
+.atalho .links a { text-decoration: none; }
+.atalho .links .f { color: var(--verde); }
+.atalho .links .a { color: #A67C1A; }
+.atalho .exc { font-size: 11px; color: #7A7A7A; }
+.nota-final-mat { font-size: 12px; color: var(--cinza); font-style: italic; margin: 12px 0 0; }
+
+.rodape { text-align: center; font-size: 12px; color: var(--cinza); margin-top: 40px; }
+
+@page { size: A4 portrait; margin: 15mm; }
+@media print {
+  html, body { background: #fff !important; }
+  .barra-topo, .capa-wrap, .cabecalho, .abas, .rodape, .aviso,
+  .topo-aulas, .grade-aulas, .botoes-impressao, .bloco-material,
+  .tabela-wrap .no-print, .barra-cron, .dica-imprimir, .sub,
+  .cartoes-mat, .grade-atalhos, .nota-final-mat, .titulo-sec, .sub-sec { display: none !important; }
+
+  body.print-aula .container { display: block !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  body.print-aula .painel { display: none !important; }
+  body.print-aula #painel-aulas { display: block !important; }
+  body.print-aula .cartao-aula { display: none !important; }
+  body.print-aula .cartao-aula.ativa {
+    display: block !important; border: 0 !important; box-shadow: none !important;
+    border-radius: 0 !important; padding: 0 !important; margin: 0 !important; background: #fff !important;
+  }
+  body.print-aula .cartao-aula.ativa::before {
+    content: "Segunda Igreja Batista de Rondonópolis — Ministério Infantil";
+    display: block; font-weight: 700; font-size: 11pt; border-bottom: 1px solid #000;
+    padding-bottom: 4px; margin-bottom: 10px;
+  }
+  body.print-aula .rotulo { color: #000 !important; }
+  body.print-aula .rotulo::before { background: #000 !important; }
+  body.print-aula .bloco-bege { background: #fff !important; border: 1px solid #999 !important; border-left: 3px solid #666 !important; }
+  body.print-aula .etiqueta-faixa { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; }
+  body.print-aula .citacao { background: #fff !important; border-left: 3px solid #000 !important; color: #000 !important; }
+  body.print-aula .item { break-inside: avoid; page-break-inside: avoid; }
+
+  body.print-cronograma .container { display: block !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  body.print-cronograma .painel { display: none !important; }
+  body.print-cronograma #painel-cronograma { display: block !important; }
+  body.print-cronograma #painel-cronograma .tabela-wrap { display: block !important; overflow: visible !important; }
+  body.print-cronograma .tabela-cronograma { display: table !important; width: 100% !important; min-width: 0 !important; font-size: 9.5pt !important; }
+  body.print-cronograma .tabela-cronograma thead { display: table-header-group !important; }
+  body.print-cronograma .tabela-cronograma tbody { display: table-row-group !important; }
+  body.print-cronograma .tabela-cronograma tr { display: table-row !important; break-inside: avoid; page-break-inside: avoid; }
+  body.print-cronograma .tabela-cronograma th,
+  body.print-cronograma .tabela-cronograma td { display: table-cell !important; }
+  body.print-cronograma .cronograma-cards { display: none !important; }
+  body.print-cronograma #painel-cronograma::before {
+    content: "Cronograma — Fevereiro 2027";
+    display: block; font-weight: 700; font-size: 12pt; border-bottom: 1px solid #000;
+    padding-bottom: 4px; margin-bottom: 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="barra-topo">
+  <span>SIB · Ministério Infantil</span>
+  <span>A igreja: a casa de Deus</span>
+</div>
+
+<div class="container">
+
+  <div class="capa-wrap">
+    <img src="Capa_SIB_2027.png" alt="Capa do Ministério Infantil da SIB 2027" onerror="this.style.display='none'">
+  </div>
+
+  <header class="cabecalho">
+    <p class="eyebrow-m">Ministério Infantil</p>
+    <h1>Plano de Ensino · Fevereiro 2027</h1>
+    <p class="lema">A igreja: a casa de Deus</p>
+    <p class="faixas">Faixas etárias: 3 a 5 anos e 6 a 10 anos · Formato unificado com camadas</p>
+  </header>
+
+  <nav class="abas" role="tablist" aria-label="Seções do plano">
+    <button type="button" role="tab" data-tab="lideranca" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg>
+      <span>Liderança</span>
+    </button>
+    <button type="button" role="tab" data-tab="aulas" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg>
+      <span>Aulas</span>
+    </button>
+    <button type="button" role="tab" data-tab="introducao" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h9"/></svg>
+      <span>Introdução</span>
+    </button>
+    <button type="button" role="tab" data-tab="orientacoes" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>
+      <span>Orientações</span>
+    </button>
+    <button type="button" role="tab" data-tab="cronograma" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg>
+      <span>Cronograma</span>
+    </button>
+    <button type="button" role="tab" data-tab="conclusao" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>
+      <span>Conclusão</span>
+    </button>
+    <button type="button" role="tab" data-tab="material" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>
+      <span>Material</span>
+    </button>
+  </nav>
+
+  <!-- LIDERANÇA -->
+  <section class="painel ativo" id="painel-lideranca" role="tabpanel">
+    <p class="sub" style="font-size:13px;color:var(--cinza);margin:0 0 16px;">Palavras dos líderes para o primeiro trimestre de 2027.</p>
+
+    <article class="cartao-lider">
+      <div class="avatar">
+        <span class="iniciais">CP</span>
+        <img src="Pesset_6_.jpg" alt="Foto de Cristiano Pesset"
+             onload="this.previousElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="corpo">
+        <p class="titulo-lider">PALAVRA PASTORAL — 1º TRIMESTRE DE 2027</p>
+        <p class="par">O primeiro trimestre de 2027 foi organizado em torno de um único movimento: do olhar para trás ao olhar para a cruz. Em janeiro, ensinamos gratidão e esperança, porque as misericórdias do Senhor se renovam cada manhã (Lamentações 3.22-23). Em fevereiro, mostramos onde essa esperança se vive: a igreja, casa de Deus e corpo de Cristo, onde cada criança já tem lugar. Em março, entregamos o fundamento de tudo: Jesus morreu e ressuscitou por ela. Gratidão, pertencimento e cruz não são três temas justapostos; são um caminho, e as crianças o percorrem conosco ao longo do trimestre.</p>
+        <p class="par">Peço a cada voluntário que prepare a aula olhando para a seguinte. Quem ensina gratidão em janeiro prepara o coração que vai se alegrar em pertencer em fevereiro e que, em março, vai compreender por que a cruz é boa notícia. Nenhuma aula termina em si mesma. E lembrem-se: a lição que a criança guarda não é apenas o que dissemos, mas o modo como fomos até ela. Que o Senhor sustente a nossa equipe neste trimestre e faça da nossa sala a porta de entrada da casa do Pai.</p>
+        <p class="assinatura">Cristiano Pesset — Pastor Presidente da Segunda Igreja Batista de Rondonópolis/MT</p>
+      </div>
+    </article>
+
+    <article class="cartao-lider">
+      <div class="avatar">
+        <span class="iniciais">TS</span>
+        <img src="Thalita.jpg" alt="Foto de Thalita Santos do Reis"
+             onload="this.previousElementSibling.style.display='none'"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="corpo">
+        <p class="titulo-lider">PALAVRA DA LÍDER DO MINISTÉRIO INFANTIL — 1º TRIMESTRE DE 2027</p>
+        <p class="par">Este trimestre exige uma equipe alinhada, não apenas disponível. São três temas que se sustentam: gratidão e esperança em janeiro, a igreja em fevereiro, a morte e ressurreição de Jesus em março. Nenhum deles se explica sozinho. Uma criança que não aprendeu a agradecer dificilmente se encantará com a igreja; uma criança que não sabe que pertence não entenderá por que a cruz importa para ela. Prepare cada encontro com o anterior na memória e o seguinte no horizonte.</p>
+        <p class="par">Peço três compromissos concretos para os próximos três meses. O primeiro é a leitura antecipada: leia o plano da aula na semana anterior, nunca no momento de entrar na sala. O segundo é a presença: chegue quinze minutos antes, com o material separado e o nome das crianças do dia na cabeça. O terceiro é a continuidade: quando uma criança faltar, note; quando voltar, diga que sentiu falta. É isso que transforma um trimestre em memória. Conto com cada um, e agradeço por cada um.</p>
+        <p class="assinatura">Thalita Santos do Reis — Líder do Ministério Infantil da Segunda Igreja Batista de Rondonópolis/MT</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- AULAS -->
+  <section class="painel" id="painel-aulas" role="tabpanel">
+    <div class="topo-aulas">
+      <h2 class="titulo-sec">As 12 aulas de fevereiro</h2>
+      <p class="sub-sec">Selecione a aula para ler o plano completo.</p>
+      <div class="aviso"><strong>Plano completo.</strong> As 12 aulas estão aqui. Folhas de apoio e atividades manuais ficam nos dois arquivos de material, no fim desta página.</div>
+      <div class="botoes-impressao">
+        <button type="button" class="btn-imprimir" onclick="imprimirAula()">Imprimir / Salvar em PDF</button>
+        <p class="dica-imprimir">Imprime a aula aberta.</p>
+      </div>
+    </div>
+
+    <div class="grade-aulas" id="grade-aulas">
+      <button type="button" class="btn-aula" data-aula="1"><span class="n">Aula 1</span><span class="d">03/02</span></button>
+      <button type="button" class="btn-aula" data-aula="2"><span class="n">Aula 2</span><span class="d">07/02</span></button>
+      <button type="button" class="btn-aula" data-aula="3"><span class="selo-faixa">3–5</span><span class="n">Aula 3</span><span class="d">07/02</span></button>
+      <button type="button" class="btn-aula" data-aula="4"><span class="n">Aula 4</span><span class="d">10/02</span></button>
+      <button type="button" class="btn-aula" data-aula="5"><span class="n">Aula 5</span><span class="d">14/02</span></button>
+      <button type="button" class="btn-aula" data-aula="6"><span class="selo-faixa">3–5</span><span class="n">Aula 6</span><span class="d">14/02</span></button>
+      <button type="button" class="btn-aula" data-aula="7"><span class="n">Aula 7</span><span class="d">17/02</span></button>
+      <button type="button" class="btn-aula" data-aula="8"><span class="n">Aula 8</span><span class="d">21/02</span></button>
+      <button type="button" class="btn-aula" data-aula="9"><span class="selo-faixa">3–5</span><span class="n">Aula 9</span><span class="d">21/02</span></button>
+      <button type="button" class="btn-aula" data-aula="10"><span class="n">Aula 10</span><span class="d">24/02</span></button>
+      <button type="button" class="btn-aula" data-aula="11"><span class="n">Aula 11</span><span class="d">28/02</span></button>
+      <button type="button" class="btn-aula" data-aula="12"><span class="selo-faixa">3–5</span><span class="n">Aula 12</span><span class="d">28/02</span></button>
+    </div>
+
+    <!-- AULA 1 -->
+    <article class="cartao-aula" id="aula-1">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 1</span><span class="data-aula">03/02 · quarta, noite</span></div>
+        <h3>Alegrei-me quando me disseram: vamos à casa do Senhor</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Salmo 122.1-4</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Salmo 122.1 (ARC); Salmo 84.1-2 (ARC); Salmo 27.4 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>O Salmo 122 é o cântico que os peregrinos entoavam ao chegar a Jerusalém. Ele começa com uma declaração de alegria: alegrar-se porque alguém o convidou a ir à casa de Deus. Ir à igreja não é obrigação triste, é privilégio alegre. Quem entende isso chega com o coração pronto.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> saber que o Salmo 122 é um cântico de alegria por ir à casa de Deus. <strong>Atitude:</strong> cultivar alegria em vir à igreja, e não obrigação. <strong>Prática:</strong> convidar alguém para vir à igreja nesta semana.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Quem me trouxe?" Cada criança diz quem a trouxe à igreja hoje (mamãe, papai, vovó, ônibus). Depois o professor diz: "Alguém te convidou para vir. E você ficou feliz?" Conversar sobre a alegria de ser convidado.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"O convite". Cada criança escreve num papel o nome de alguém que a convidou para algo bom (um aniversário, um passeio, a igreja). Compartilhar. Perguntar: por que um convite alegra? Introduzir o Salmo 122 como o cântico de quem foi convidado.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>O povo de Deus morava longe da casa de Deus. Uma vez por ano, eles faziam uma viagem longa, a pé, para visitar o templo em Jerusalém. Era cansativo, mas eles ficavam muito felizes! No caminho, cantavam: "Que alegria quando alguém me disse: vamos à casa do Senhor!" Eles chegavam e viam a cidade, as portas, o templo. E diziam: "Aqui é a casa de Deus!" E nós, hoje, também podemos vir à igreja com alegria.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>O Salmo 122 é um dos quinze cânticos de romaria, cantados pelos peregrinos que subiam a Jerusalém três vezes por ano. A viagem era longa, a pé, por estradas perigosas. Mas o salmo começa com uma frase surpreendente: "Alegrei-me quando me disseram: Vamos à casa do Senhor." Repare: a alegria não está em chegar, está no convite. Alguém chamou, e o peregrino respondeu com alegria. Depois o salmo descreve a chegada: "Os nossos pés estão dentro das tuas portas, ó Jerusalém." E exalta Jerusalém como cidade compacta, onde as tribos sobem para dar graças. Perguntar: por que a alegria do salmista começa no convite e não na chegada?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Vir à igreja pode ser cansativo: acordar cedo, arrumar, vir de longe. Mas é uma alegria, porque aqui encontramos amigos e aprendemos sobre Deus. Perguntar: "Do que você mais gosta na igreja?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Existe diferença entre vir à igreja por obrigação e vir por alegria. A obrigação cumpre; a alegria celebra. Proposta da semana: cada criança convida uma pessoa para vir à igreja no próximo domingo. Perguntar: quem você convidaria e por quê?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"A porta da casa de Deus". Cada criança monta uma porta de papel que abre, com a frase "Que alegria vir à casa de Deus!" e desenha a si mesma entrando.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Convite da casa de Deus". Cada criança confecciona um cartão-convite para entregar a alguém, com o versículo Salmo 122.1 e o horário dos cultos.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Cada criança agradece por alguém que a convidou para vir à igreja. Juntos: "Senhor, obrigado porque podemos vir à tua casa com alegria. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Os Salmos 120 a 134 são os cânticos de romaria, entoados pelos peregrinos a caminho de Jerusalém. O Salmo 122 provavelmente era cantado ao chegar à cidade. "Casa do Senhor" designa o templo, e a alegria do salmista é a de quem foi convidado a participar da adoração comunitária.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-1">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-1">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 2 -->
+    <article class="cartao-aula" id="aula-2">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 2</span><span class="data-aula">07/02 · domingo, manhã</span></div>
+        <h3>Alegria de estar na casa de Deus</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Salmo 122.1-2</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Salmo 122.1 (ARC); Salmo 84.10 (ARC); Hebreus 10.25 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>A casa de Deus é o lugar onde o povo se reúne para adorar. Não é a parede nem o telhado que fazem a casa: é a presença de Deus entre o seu povo. Por isso a igreja é casa, e não apenas prédio.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> saber que a igreja é a casa de Deus porque ali o povo se reúne para adorá-lo. <strong>Atitude:</strong> valorizar a igreja como lugar de encontro com Deus. <strong>Prática:</strong> chegar à igreja com o coração preparado, sem pressa.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Minha casa". Cada criança conta como é a sua casa: a porta, a sala, o quarto. Depois o professor mostra uma foto ou desenho da igreja e diz: "Esta também é a nossa casa: a casa de Deus."</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"O que faz uma casa ser casa?" Perguntar o que transforma um lugar em casa: as pessoas, o afeto, a rotina. Concluir: a igreja é casa porque ali está o povo de Deus reunido.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>O povo de Deus ia para Jerusalém e, quando chegava, dizia: "Que alegria! Os nossos pés estão dentro das tuas portas!" Eles entravam pela porta da cidade e iam para a casa de Deus. Ali eles cantavam, oravam e agradeciam. E a nossa igreja também é a casa de Deus, porque aqui nos reunimos para falar com ele.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>O Salmo 122.2 diz: "Os nossos pés estão dentro das tuas portas, ó Jerusalém." A alegria não é do turista que visita um lugar bonito: é do peregrino que chega ao destino da fé. Jerusalém é descrita no versículo 3 como "cidade compacta", onde as casas se encostam. Essa imagem vai importar depois, quando falarmos do corpo de Cristo: a igreja é unida. Perguntar: por que a Bíblia chama a igreja de casa, e não de prédio?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Quando chegamos à igreja, podemos lembrar: aqui é a casa de Deus. Podemos entrar com calma, cumprimentar os amigos e ficar atentos à história. Perguntar: "Como você se sente quando chega na igreja?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>A casa de Deus merece cuidado. Chegar no horário, não correr no corredor, prestar atenção na aula, cuidar do material. Perguntar: o que você pode fazer para tornar a casa de Deus mais acolhedora para quem chega?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Minha igreja de papel". Cada criança monta uma igrejinha simples de papel com porta que abre, e desenha pessoas dentro.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Mapa da casa de Deus". Cada criança desenha a planta simples da igreja, marcando os lugares onde acontecem coisas importantes: o salão de culto, a sala das crianças, a entrada.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>"Senhor, obrigado porque a igreja é a tua casa e nós podemos estar aqui. Amém." Cada criança agradece por algo da igreja.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>A expressão "cidade compacta" (v. 3) reflete a Jerusalém dos tempos de Davi e Salomão. Hebreus 10.25 traz a mesma lógica para a igreja: não deixar de congregar.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-2">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-2">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 3 -->
+    <article class="cartao-aula" id="aula-3">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 3</span><span class="data-aula">07/02 · domingo, noite</span><span class="etiqueta-exc">Somente 3 a 5 anos</span></div>
+        <h3>Vamos à casa de Deus</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Salmo 122.1</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Salmo 122.1 (ARC); Salmo 84.1 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>O povo de Deus ficava feliz quando alguém o convidava para ir à casa de Deus. Nós também podemos ficar felizes ao vir à igreja, porque aqui encontramos Deus e os amigos.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> saber que o povo de Deus se alegrava ao ir à casa dele. <strong>Atitude:</strong> alegrar-se em vir à igreja. <strong>Prática:</strong> convidar um amigo para vir à igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo (5 min)</span>
+        <p>"Quem me chamou?" O professor chama cada criança pelo nome e ela responde "eu vou!" Todos juntos dizem: "Vamos à casa de Deus!"</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História (10 a 12 min)</span>
+        <p>Recontar o Salmo 122 de forma simples. O povo andava muito para chegar à casa de Deus. Mas ninguém reclamava: eles cantavam de alegria. "Que alegria quando me disseram: vamos à casa do Senhor!" E nós também podemos vir com alegria.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação (5 a 7 min)</span>
+        <p>Perguntar quem trouxe cada criança e como foi o caminho. Conversar sobre a alegria de chegar.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade (8 a 10 min)</span>
+        <p>"Bandeira da alegria". Cada criança faz uma bandeirinha com a frase "Vamos à casa de Deus" e a levanta no momento da oração.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Cada criança diz uma coisa boa da igreja. Juntos: "Obrigado, Deus, pela tua casa. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Esta aula retoma o Salmo 122 da manhã com outra linguagem. No domingo à noite, a turma de 3 a 5 anos precisa de repetição afetiva, não de conteúdo novo.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+          <span class="nota-exc">Aula exclusiva de 3 a 5 anos: apenas a Folha A.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-3">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-3">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 4 -->
+    <article class="cartao-aula" id="aula-4">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 4</span><span class="data-aula">10/02 · quarta, noite</span></div>
+        <h3>Orem pela paz da cidade</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Salmo 122.6-9</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Salmo 122.6 (ARC); Jeremias 29.7 (ARC); 1 Timóteo 2.1 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>O salmista termina o cântico pedindo oração pela paz de Jerusalém. Amar a casa de Deus inclui amar as pessoas que dela fazem parte e orar por elas. A igreja é lugar de intercessão.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> saber que o salmo convida a orar pela paz da casa de Deus. <strong>Atitude:</strong> desenvolver amor pela igreja e pelas pessoas. <strong>Prática:</strong> orar por alguém da igreja nesta semana.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Oração de mãos dadas". Formar uma roda, dar as mãos e orar uma frase curta por um amigo.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Por quem você ora?" Cada criança diz o nome de uma pessoa por quem ora. Depois ler Salmo 122.6 e perguntar: por que o salmista pede oração por uma cidade?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>No fim do cântico, o povo de Deus dizia: "Orem pela paz de Jerusalém!" Paz quer dizer tudo bem, sem briga, com amizade. Nós também podemos orar pela nossa igreja e pelos nossos amigos.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>O Salmo 122 termina com um pedido: "Orai pela paz de Jerusalém." A palavra hebraica shalom é mais ampla do que ausência de guerra: significa integridade, bem-estar, vida em ordem. E o salmista acrescenta o motivo: ora por causa das pessoas. Comparar com Jeremias 29.7, onde Deus manda orar pela cidade onde o povo está exilado.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Orar pela igreja é pedir a Deus que cuide de todos: do pastor, dos professores, dos amigos. Perguntar: "Por quem você quer orar hoje?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Proposta: escolher três pessoas da igreja e orar por elas durante a semana, anotando os nomes.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Mural dos nomes". Painel coletivo onde cada criança cola um coração com o nome de alguém por quem vai orar.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Lista de intercessão". Cada criança monta um cartão com cinco nomes da igreja por quem vai orar na semana.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Orar em roda pelos nomes do mural. Juntos: "Senhor, abençoa a nossa igreja e as pessoas que amamos. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Shalom designa a vida em plenitude e ordem. Jeremias 29.7 orienta o povo a buscar o bem da cidade onde vive.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-4">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-4">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 5 -->
+    <article class="cartao-aula" id="aula-5">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 5</span><span class="data-aula">14/02 · domingo, manhã</span></div>
+        <h3>A igreja que nasceu do Espírito</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Atos 2.42-47</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Atos 2.42 (ARC); Atos 2.46-47 (ARC); Atos 4.32-33 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>Depois de Pentecostes, a igreja nasceu com quatro marcas: perseverança na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações. E vivia com alegria, partilhando o que tinha.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> conhecer as quatro marcas da primeira igreja em Atos 2. <strong>Atitude:</strong> valorizar a comunhão e a alegria na igreja. <strong>Prática:</strong> participar de um momento de comunhão da igreja nesta semana.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"As quatro coisas". Mostrar quatro objetos que representam a igreja: uma Bíblia, uma foto de amigos, um pão e mãos postas.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"O que uma igreja faz?" Anotar as respostas no quadro e comparar com Atos 2.42, mostrando o que a primeira igreja fazia.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Quando Jesus voltou para o céu, os amigos dele ficaram juntos, orando. Então o Espírito Santo veio, e muitas pessoas começaram a seguir Jesus. Essas pessoas faziam quatro coisas todos os dias: ouviam os ensinamentos, ficavam juntas, comiam juntas e oravam. A igreja começou como uma grande família feliz.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>No dia de Pentecostes, Pedro pregou e cerca de três mil pessoas foram batizadas. O versículo 42 descreve o que essa comunidade passou a fazer: perseveravam na doutrina, na comunhão, no partir do pão e nas orações. A doutrina é o ensino; a comunhão é a vida compartilhada; o partir do pão é a refeição comum e a memória de Cristo; as orações são a dependência de Deus. Perguntar: qual dessas marcas é mais visível na nossa igreja hoje? E qual precisa ser fortalecida?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>A igreja é uma família. Nós ouvimos a Palavra, ficamos juntos, comemos juntos e oramos juntos. Perguntar: "Qual dessas coisas você mais gosta?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>As quatro marcas são o jeito de viver da comunidade. Proposta: escolher uma e praticá-la nesta semana (ler um trecho por dia, procurar um amigo da igreja, orar em família).</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"As quatro rodas da igreja". Cada criança monta um trem de papel com quatro vagões, cada um com um símbolo: Bíblia, amigos, pão e mãos.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Cartaz das quatro marcas". Em grupos, cada grupo monta um cartaz sobre uma das marcas de Atos 2.42, com exemplos práticos.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Juntos: "Senhor, obrigado porque a igreja é uma família. Ajuda-nos a viver como a primeira igreja. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Atos 2.42 é o primeiro resumo da vida da igreja no Novo Testamento. "Perseveravam" indica constância, não entusiasmo passageiro.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-5">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-5">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 6 -->
+    <article class="cartao-aula" id="aula-6">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 6</span><span class="data-aula">14/02 · domingo, noite</span><span class="etiqueta-exc">Somente 3 a 5 anos</span></div>
+        <h3>A igreja é uma grande família</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Atos 2.44-46</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Atos 2.44 (ARC); Atos 2.46-47 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>Na primeira igreja, as pessoas ficavam juntas, repartiam o que tinham e comiam com alegria. Ninguém ficava sozinho. A igreja é uma grande família, e nós fazemos parte dela.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> saber que a primeira igreja repartia e vivia com alegria. <strong>Atitude:</strong> sentir-se parte da família da igreja. <strong>Prática:</strong> repartir algo com um amigo da igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo (5 min)</span>
+        <p>"Repartir". Mostrar um lanche e dividir entre as crianças. Conversar sobre como é bom repartir e como todos ficam felizes.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História (10 a 12 min)</span>
+        <p>Na primeira igreja, todos eram amigos. Eles vendiam coisas e repartiam o dinheiro com quem precisava. Comiam juntos, em casa, com o coração alegre. Ninguém ficava com falta de nada. Eles eram como uma grande família. E a nossa igreja também é assim: uma família grande, onde todos se ajudam.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação (5 a 7 min)</span>
+        <p>Perguntar quem já repartiu algo com um amigo. Conversar sobre a alegria de dar.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade (8 a 10 min)</span>
+        <p>"Cesta da partilha". Cada criança cola em uma cesta de papel figuras de coisas boas para repartir: comida, brinquedo, abraço.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Cada criança agradece por um amigo da igreja.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Atos 2.44-46 descreve a prática da partilha na igreja primitiva, que não era obrigatória, mas voluntária e motivada pela alegria. Para a faixa de 3 a 5 anos, o foco é a alegria de repartir, não a economia da comunidade.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+          <span class="nota-exc">Aula exclusiva de 3 a 5 anos: apenas a Folha A.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-6">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-6">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 7 -->
+    <article class="cartao-aula" id="aula-7">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 7</span><span class="data-aula">17/02 · quarta, noite</span></div>
+        <h3>Perseverar é continuar</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Atos 2.42</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Atos 2.42 (ARC); Hebreus 10.25 (ARC); Colossenses 3.16 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>A palavra que define a primeira igreja é perseverança. Eles não se reuniam de vez em quando: continuavam. Perseverar é continuar quando é fácil e quando é difícil. A fé cresce na constância, não no entusiasmo de um dia.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> entender o que significa perseverar na doutrina, na comunhão, no partir do pão e nas orações. <strong>Atitude:</strong> desenvolver constância na vida cristã. <strong>Prática:</strong> manter um compromisso simples de fé durante toda a semana.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Continuar". Propor uma tarefa simples e repetida (bater palmas em sequência). Quem para, sai. Conversar sobre continuar até o fim.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"O que você faz todos os dias?" Cada criança lista hábitos diários. Comparar com a perseverança da igreja: coisas importantes se fazem com constância.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>A primeira igreja tinha uma palavra muito importante: perseverar. Perseverar é continuar, não desistir. Eles ouviam a Palavra todos os dias, ficavam juntos todos os dias, oravam todos os dias. Não era só no domingo. E porque continuavam, a igreja cresceu e ficou forte.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>O verbo grego usado em Atos 2.42 é proskartereo, que significa dedicar-se com persistência, apegar-se a algo com constância. Não descreve um encontro ocasional, mas um estilo de vida. A igreja perseverava em quatro coisas: no ensino dos apóstolos, na comunhão, no partir do pão e nas orações. Repare que a ordem começa pelo ensino: a igreja cresce quando a Palavra é o centro. Perguntar: o que acontece com uma igreja que só se reúne, mas não persevera no ensino?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Perseverar é continuar mesmo quando dá preguiça. Vir à igreja todos os domingos, orar todos os dias, ser amigo sempre. Perguntar: "O que você faz todos os dias?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Constância vale mais que intensidade. Proposta: escolher um compromisso pequeno e cumprir todos os dias da semana (ler um versículo, orar por alguém, ajudar em casa). Anotar cada dia cumprido.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Corrente da constância". Cada criança cola um elo de papel por dia de compromisso cumprido; a corrente cresce durante o mês.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Termômetro da perseverança". Cada criança monta uma tabela com os sete dias da semana e três compromissos, marcando o que cumpriu.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Pedir a Deus constância. Juntos: "Senhor, ajuda-nos a continuar, todos os dias. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Proskartereo aparece também em Atos 1.14, descrevendo os discípulos perseverando em oração no cenáculo. A palavra carrega a ideia de persistência ativa, não de espera passiva.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-7">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-7">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 8 -->
+    <article class="cartao-aula" id="aula-8">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 8</span><span class="data-aula">21/02 · domingo, manhã</span></div>
+        <h3>Cada um é parte do corpo</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">1 Coríntios 12.12-14</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>1 Coríntios 12.12 (ARC); 1 Coríntios 12.27 (ARC); Romanos 12.4-5 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>Paulo compara a igreja a um corpo. Um corpo tem muitos membros, e todos são necessários. Nenhum membro é dispensável, e nenhum é o corpo inteiro. A igreja funciona quando cada um entende que pertence e que é necessário.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> entender a imagem do corpo aplicada à igreja. <strong>Atitude:</strong> sentir-se parte necessária do corpo de Cristo. <strong>Prática:</strong> identificar um dom ou talento próprio para servir à igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"O corpo fala". Brincar de apontar partes do corpo e perguntar para que servem: mão, pé, olho, boca. Concluir: cada parte é importante.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Se faltasse..." Perguntar o que aconteceria se faltasse uma parte do corpo. Depois aplicar à igreja: o que acontece quando alguém falta?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Paulo disse que a igreja é como o nosso corpo. O corpo tem mãos, pés, olhos, boca. Cada parte faz uma coisa, e todas são importantes. Se a mão não ajudar, o corpo fica sem ajuda. Na igreja é assim: cada pessoa tem um jeito de ajudar, e todos são importantes. Você também é importante na igreja!</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Paulo escreve aos coríntios para corrigir uma igreja dividida, onde cada grupo se achava superior. Ele usa a imagem do corpo: "Porque, assim como o corpo é um e tem muitos membros, e todos os membros do corpo, sendo muitos, são um só corpo, assim também é Cristo." O versículo 13 acrescenta que todos foram batizados em um só Espírito, judeus e gregos, escravos e livres. E o versículo 14 conclui: "Porque também o corpo não é um só membro, mas muitos." Perguntar: por que uma igreja dividida não funciona como corpo?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Na igreja, cada um ajuda de um jeito: um canta, outro ora, outro ajuda a organizar. Todos são importantes. Perguntar: "Como você pode ajudar na igreja?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Descobrir o próprio lugar no corpo é parte de crescer na fé. Proposta: cada criança identifica uma coisa que sabe fazer bem e uma forma de usar isso na igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"O corpo da turma". Painel coletivo com o contorno de um corpo grande; cada criança cola a mão dela desenhada em papel, formando as mãos do corpo.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Meu lugar no corpo". Cada criança desenha um corpo humano e escreve, ao lado de cada parte, o nome de um colega e o que ele faz bem.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Agradecer por fazer parte do corpo. Juntos: "Senhor, obrigado porque temos um lugar na tua igreja. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>1 Coríntios 12 faz parte da resposta de Paulo aos problemas de divisão da igreja de Corinto. A imagem do corpo já aparecia em escritos gregos e romanos, mas Paulo a aplica de modo novo: a diversidade não ameaça a unidade, ela a compõe.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-8">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-8">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 9 -->
+    <article class="cartao-aula" id="aula-9">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 9</span><span class="data-aula">21/02 · domingo, noite</span><span class="etiqueta-exc">Somente 3 a 5 anos</span></div>
+        <h3>Você é importante na igreja</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">1 Coríntios 12.12</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>1 Coríntios 12.12 (ARC); 1 Coríntios 12.27 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>A igreja é como um corpo, e cada pessoa é uma parte importante dele. Ninguém é pequeno demais para ajudar. As crianças também têm um lugar na igreja.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> saber que a igreja é como um corpo com muitas partes. <strong>Atitude:</strong> sentir-se importante na igreja. <strong>Prática:</strong> ajudar em algo simples na igreja ou em casa.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo (5 min)</span>
+        <p>"Minha mão ajuda". Cada criança mostra a mão e diz uma coisa que faz com ela: desenhar, abraçar, ajudar.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História (10 a 12 min)</span>
+        <p>Paulo disse que a igreja é como o corpo. O corpo tem muitas partes: mão, pé, olho, boca, orelha. Cada parte faz uma coisa. E todas são importantes! Na igreja é igual: cada pessoa ajuda de um jeito. E você também é importante, mesmo sendo pequeno.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação (5 a 7 min)</span>
+        <p>Perguntar como cada criança pode ajudar na igreja: guardar o material, receber um amigo, cantar. Conversar sobre a alegria de ajudar.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade (8 a 10 min)</span>
+        <p>"Minha mão na igreja". Cada criança contorna a própria mão no papel, recorta e cola num painel coletivo, escrevendo (com ajuda) uma forma de ajudar.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Cada criança agradece por ser parte da igreja.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Esta aula retoma 1 Coríntios 12.12 da manhã com outra linguagem. O foco é pertencimento, não função eclesiástica.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+          <span class="nota-exc">Aula exclusiva de 3 a 5 anos: apenas a Folha A.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-9">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-9">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 10 -->
+    <article class="cartao-aula" id="aula-10">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 10</span><span class="data-aula">24/02 · quarta, noite</span></div>
+        <h3>Todos são necessários</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">1 Coríntios 12.15-27</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>1 Coríntios 12.21 (ARC); 1 Coríntios 12.26 (ARC); Efésios 4.16 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>Paulo continua a imagem do corpo e mostra que nenhum membro pode dizer que não pertence, nem dizer que não precisa dos outros. Os membros que parecem mais fracos são necessários, e todos sofrem e se alegram juntos. Na igreja, ninguém sobra.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> entender que nenhum membro é dispensável no corpo de Cristo. <strong>Atitude:</strong> rejeitar a comparação e valorizar os outros. <strong>Prática:</strong> alegrar-se com quem se alegra e sofrer com quem sofre, dentro da igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"Quem falta aqui?" Retirar uma criança da roda por um instante e perguntar quem faltou. Mostrar que todos fazem falta.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"O membro que se acha inútil". Ler 1 Coríntios 12.15-16 e perguntar: o pé pode dizer que não é do corpo? O que aconteceria se ele desistisse?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Paulo continuou explicando: o pé não pode dizer "não sou mão, então não sou do corpo". O olho não pode dizer para a mão "não preciso de você". Cada parte precisa das outras. E quando uma parte dói, o corpo todo sente. Na igreja é assim: quando um amigo está triste, todos ficam tristes com ele; quando um amigo está feliz, todos ficam felizes.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Paulo antecipa duas objeções. A primeira é a autodesvalorização: "Se o pé disser: porque não sou mão, não sou do corpo" — o membro que se exclui. A segunda é a autossuficiência: "O olho não pode dizer à mão: não tenho necessidade de ti" — o membro que exclui os outros. Paulo responde às duas: os membros que parecem mais fracos são necessários, e os menos honrosos recebem maior honra, para que não haja divisão. E conclui no versículo 26: "E, se um membro padece, todos os membros padecem com ele; e, se um membro é honrado, todos os membros se regozijam com ele." Perguntar: qual dos dois erros é mais comum na nossa igreja: alguém se achar de menos ou se achar de mais?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Ninguém na igreja é pequeno demais. Todos ajudam e todos são amados. Perguntar: "Quem você quer ajudar esta semana?"</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>O versículo 26 dá um teste prático de comunhão: eu me alegro quando o outro é honrado? Eu me importo quando o outro sofre? Proposta: escolher alguém da igreja e fazer algo concreto por essa pessoa na semana.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"O corpo que se ajuda". Montar um corpo de papel com partes separadas e depois colar todas juntas, conversando sobre a importância de cada parte.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Carta para um membro do corpo". Cada criança escreve uma carta curta a alguém da igreja, dizendo por que essa pessoa é importante para ela.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Orar por quem está sofrendo na igreja e agradecer por quem foi honrado. Juntos: "Senhor, ensina-nos a cuidar uns dos outros. Amém."</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>1 Coríntios 12.26 é a base bíblica da empatia comunitária. A expressão "membros que parecem mais fracos" (v. 22) pode se referir tanto a membros menos visíveis quanto a pessoas mais vulneráveis. Efésios 4.16 retoma a imagem do corpo para falar de crescimento.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-10">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-10">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 11 -->
+    <article class="cartao-aula" id="aula-11">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 11</span><span class="data-aula">28/02 · domingo, manhã</span></div>
+        <h3>A casa de Deus é feita de pessoas</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Salmo 122 e 1 Coríntios 12</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Salmo 122.1 (ARC); 1 Coríntios 12.27 (ARC); Efésios 2.19-22 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>Fechamos o mês juntando as duas imagens: a igreja é casa de Deus e é corpo de Cristo. Casa porque nele habitamos; corpo porque nele pertencemos. A igreja não é um lugar que visitamos, é uma família da qual fazemos parte.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> recapitular os três textos do mês e sua mensagem. <strong>Atitude:</strong> assumir o compromisso de amar a igreja. <strong>Prática:</strong> escrever um compromisso concreto com a igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"A casa e o corpo". Mostrar o desenho de uma casa e o desenho de um corpo e perguntar o que os dois têm a ver com a igreja.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Balanço do mês". Escrever no quadro: alegria (Salmo 122), perseverança (Atos 2), pertencimento (1 Coríntios 12). Cada criança escolhe o que mais marcou e explica.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>Relembrar as histórias do mês com imagens: o povo cantando na estrada, a primeira igreja comendo junta, o corpo com muitas partes. Depois dizer: tudo isso ensina a mesma coisa. A igreja é a casa de Deus, e nós somos a família dele.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Síntese do mês. O Salmo 122 mostra a alegria de ir à casa de Deus. Atos 2 mostra como a igreja vive: perseverança, comunhão, partilha e oração. 1 Coríntios 12 mostra quem somos: um corpo com muitos membros, todos necessários. Efésios 2.19-22 junta as duas imagens: "Assim que já não sois estrangeiros, nem forasteiros, mas concidadãos dos santos e da família de Deus", edificados sobre o fundamento dos apóstolos, com Cristo como pedra angular. Perguntar: o que muda na sua vida saber que você é da família de Deus?</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>A igreja é a nossa família. Podemos cuidar dela: chegar com alegria, ajudar, orar pelos amigos. Cada criança diz uma coisa que vai fazer pela igreja.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>Distinguir frequentar e pertencer. Frequentar é aparecer; pertencer é se comprometer. Proposta: escrever um compromisso de três partes: vir com constância, servir em algo e orar pela igreja.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade</span>
+        <span class="etiqueta-faixa faixa-35">3 a 5 anos</span>
+        <p>"A casa da família de Deus". Cada criança cola um bonequinho de papel dentro de uma casa de papel, escrevendo (com ajuda) o próprio nome na porta.</p>
+        <span class="etiqueta-faixa faixa-610">6 a 10 anos</span>
+        <p>"Carta de compromisso com a igreja". Cada criança escreve uma carta com três compromissos concretos para o ano, assina e leva para casa.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Oração de encerramento do mês, entregando os compromissos.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Efésios 2.19-22 usa três imagens para a igreja: família, edifício e habitação do Espírito. A pedra angular era a peça que dava alinhamento a todo o edifício. Esta aula é de síntese, não de conteúdo novo.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-11">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-11">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- AULA 12 -->
+    <article class="cartao-aula" id="aula-12">
+      <div class="cab-aula">
+        <div class="linha"><span class="etiqueta-aula">Aula 12</span><span class="data-aula">28/02 · domingo, noite</span><span class="etiqueta-exc">Somente 3 a 5 anos</span></div>
+        <h3>Festa da família de Deus</h3>
+      </div>
+      <div class="item">
+        <span class="rotulo">Texto central</span>
+        <span class="citacao">Salmo 122.1</span>
+      </div>
+      <div class="item">
+        <span class="rotulo">Textos de apoio</span>
+        <p>Salmo 122.1 (ARC); 1 Coríntios 12.27 (ARC)</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Mensagem</span>
+        <p>Fechamos o mês com uma festa. Relemos o que aprendemos e celebramos juntos: a igreja é a casa de Deus e nós somos a família dele.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Objetivos</span>
+        <p><strong>Conhecimento:</strong> recapitular as histórias do mês. <strong>Atitude:</strong> alegrar-se por pertencer à igreja. <strong>Prática:</strong> participar da celebração coletiva.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Quebra-gelo (5 min)</span>
+        <p>"A música do mês". Cantar juntos um dos cânticos usados no mês.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">História (10 a 12 min)</span>
+        <p>Recontar, com ajuda das crianças, as três histórias principais: o povo cantando na estrada para a casa de Deus, a primeira igreja comendo junta com alegria, e o corpo com muitas partes. Depois dizer: a igreja é a nossa família.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Aplicação (5 a 7 min)</span>
+        <p>Cada criança diz uma coisa que agradece da igreja. Encerrar com um abraço coletivo.</p>
+      </div>
+      <div class="bloco-bege">
+        <span class="rotulo">Atividade (8 a 10 min)</span>
+        <p>"Coroa da família de Deus". Cada criança faz uma coroa de papel com a frase "Sou da família de Deus" e enfeita com adesivos.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Oração</span>
+        <p>Oração final festiva, com todos de mãos dadas.</p>
+      </div>
+      <div class="item">
+        <span class="rotulo">Para o professor</span>
+        <p>Encerrar o mês com celebração associa o aprendizado a um momento bom, o que aumenta a retenção. Deixe o clima leve.</p>
+      </div>
+      <div class="bloco-material">
+        <div>
+          <strong>Material de apoio da aula</strong>
+          <span class="desc">Folhas em A4 e atividade manual com imagem do resultado.</span>
+          <span class="nota-exc">Aula exclusiva de 3 a 5 anos: apenas a Folha A.</span>
+        </div>
+        <div class="links">
+          <a class="link-botao lb-a" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-12">Opção A · Folhas →</a>
+          <a class="link-botao lb-b" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-12">Opção B · Atividade →</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- INTRODUÇÃO -->
+  <section class="painel" id="painel-introducao" role="tabpanel">
+    <h2 class="titulo-sec">Introdução ao mês</h2>
+    <p class="sub-sec">Tema, textos-base e objetivo de fevereiro de 2027.</p>
+    <p class="par-just"><strong>Origem do tema:</strong> "A igreja: a casa de Deus" é o tema deste mês, com três textos-base: Salmo 122, Atos 2.42-47 e 1 Coríntios 12.12-27. O percurso segue a ordem das Escrituras e se distribui pelas doze aulas de fevereiro em três movimentos. No primeiro, o cântico dos peregrinos que se alegravam ao subir para a casa de Deus, com quatro aulas que percorrem o convite, a chegada, a intercessão e a alegria de pertencer. No segundo, a igreja que nasceu em Pentecostes, com três aulas sobre o que ela fazia, como vivia e por que perseverava na doutrina, na comunhão, no partir do pão e nas orações. No terceiro, o corpo de Cristo em 1 Coríntios 12, com três aulas sobre o pertencimento, a função de cada membro e a empatia comunitária. A aula de encerramento junta as duas imagens — casa e corpo — em Efésios 2.19-22. Fevereiro é o mês em que as crianças retornam depois das férias, e muitas chegam pela primeira vez. Ensinar sobre a igreja neste momento é apresentar a elas o lugar onde serão acolhidas ao longo do ano.</p>
+    <p class="par-just"><strong>Objetivo do mês:</strong> ensinar às crianças que a igreja não é um prédio, mas a família de Deus — e que elas já fazem parte dela. O Salmo 122 abre o mês com a alegria do convite, mostrando que a alegria de ir à casa de Deus começa em quem chama, não em quem chega. Atos 2 apresenta a igreja perseverando nas quatro marcas que a definem desde o início. 1 Coríntios 12 mostra que nenhum membro é dispensável, que os que parecem mais fracos são necessários e que a igreja sofre e se alegra junta. Ao final do mês, espera-se que cada criança saiba dizer, com as próprias palavras, que faz parte da igreja e que tem um lugar e uma função nela.</p>
+  </section>
+
+  <!-- ORIENTAÇÕES -->
+  <section class="painel" id="painel-orientacoes" role="tabpanel">
+    <h2 class="titulo-sec">Orientações para o professor</h2>
+    <p class="sub-sec">Seis cuidados para conduzir as aulas de fevereiro.</p>
+    <div class="grade-atalhos" style="grid-template-columns:repeat(2,1fr);">
+      <div class="atalho"><p class="nome">1. Prepare o ambiente</p><p class="par-just" style="margin:6px 0 0;font-size:14px;">Organize a sala antes da chegada das crianças. Chegue quinze minutos antes, arrume as cadeiras e deixe o material da aula separado. O passo a passo de cada atividade e a lista de compras estão no arquivo da Opção B.</p></div>
+      <div class="atalho"><p class="nome">2. Como usar este documento</p><p class="par-just" style="margin:6px 0 0;font-size:14px;">Cada aula traz uma versão para 3 a 5 anos e outra para 6 a 10 anos dos quatro itens que mudam: quebra-gelo, história, aplicação e atividade. Leia sempre a versão dos menores primeiro, mesmo que você trabalhe com a turma maior.</p></div>
+      <div class="atalho"><p class="nome">3. Gestão do tempo</p><p class="par-just" style="margin:6px 0 0;font-size:14px;">O total de cada aula fica entre 30 e 40 minutos, distribuídos em quebra-gelo (5 min), história (15 a 20 min), aplicação (5 a 10 min), atividade (10 a 15 min) e oração (5 min). Para turmas agitadas ou horários curtos, reduza a história para 12 minutos e a atividade para 8.</p></div>
+      <div class="atalho"><p class="nome">4. Bíblia sempre aberta</p><p class="par-just" style="margin:6px 0 0;font-size:14px;">Leia o texto na ARC durante a história. Ensine as crianças a localizar os versículos na própria Bíblia.</p></div>
+      <div class="atalho"><p class="nome">5. Oração participativa</p><p class="par-just" style="margin:6px 0 0;font-size:14px;">Não transforme a oração em monólogo. Deixe cada criança dizer uma frase, um nome ou um agradecimento.</p></div>
+      <div class="atalho"><p class="nome">6. Domingos à noite</p><p class="par-just" style="margin:6px 0 0;font-size:14px;">Os quatro encontros noturnos são exclusivos da faixa de 3 a 5 anos e funcionam como retomada. Não avance conteúdo novo neles.</p></div>
+    </div>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section class="painel" id="painel-cronograma" role="tabpanel">
+    <h2 class="titulo-sec">Cronograma de fevereiro</h2>
+    <p class="sub-sec">Datas, turnos, textos bíblicos e turmas de cada encontro.</p>
+    <div class="barra-cron">
+      <button type="button" class="btn-imprimir" onclick="imprimirCronograma()">Imprimir cronograma</button>
+      <span class="dica-imprimir">Imprime a tabela completa em formato paisagem.</span>
+    </div>
+
+    <div class="tabela-wrap">
+      <table class="tabela-cronograma">
+        <thead><tr><th>Nº</th><th>DATA</th><th>DIA E TURNO</th><th>AULA</th><th>TEXTO BÍBLICO</th><th>TURMAS</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>03/02</td><td>Quarta, noite</td><td>Que alegria ir à casa de Deus</td><td>Salmo 122.1-4</td><td>3–5 e 6–10</td></tr>
+          <tr><td>2</td><td>07/02</td><td>Domingo, manhã</td><td>A casa onde Deus habita</td><td>Salmo 122.1-2</td><td>3–5 e 6–10</td></tr>
+          <tr><td>3</td><td>07/02</td><td>Domingo, noite</td><td>Vamos à casa de Deus</td><td>Salmo 122.1</td><td><span class="tag-exclusiva">Somente 3–5</span></td></tr>
+          <tr><td>4</td><td>10/02</td><td>Quarta, noite</td><td>A igreja que ora e reparte</td><td>Salmo 122.6-9</td><td>3–5 e 6–10</td></tr>
+          <tr><td>5</td><td>14/02</td><td>Domingo, manhã</td><td>A primeira igreja</td><td>Atos 2.42-47</td><td>3–5 e 6–10</td></tr>
+          <tr><td>6</td><td>14/02</td><td>Domingo, noite</td><td>Tudo juntos, com alegria</td><td>Atos 2.44-46</td><td><span class="tag-exclusiva">Somente 3–5</span></td></tr>
+          <tr><td>7</td><td>17/02</td><td>Quarta, noite</td><td>A igreja que persevera</td><td>Atos 2.42</td><td>3–5 e 6–10</td></tr>
+          <tr><td>8</td><td>21/02</td><td>Domingo, manhã</td><td>Um só corpo, muitos membros</td><td>1 Coríntios 12.12-14</td><td>3–5 e 6–10</td></tr>
+          <tr><td>9</td><td>21/02</td><td>Domingo, noite</td><td>Cada um tem seu lugar</td><td>1 Coríntios 12.12</td><td><span class="tag-exclusiva">Somente 3–5</span></td></tr>
+          <tr><td>10</td><td>24/02</td><td>Quarta, noite</td><td>Cada um tem uma função</td><td>1 Coríntios 12.15-27</td><td>3–5 e 6–10</td></tr>
+          <tr><td>11</td><td>28/02</td><td>Domingo, manhã</td><td>A igreja é a família de Deus</td><td>Salmo 122 e 1 Coríntios 12</td><td>3–5 e 6–10</td></tr>
+          <tr><td>12</td><td>28/02</td><td>Domingo, noite</td><td>Festa da família de Deus</td><td>Salmo 122.1</td><td><span class="tag-exclusiva">Somente 3–5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cronograma-cards">
+      <div class="cron-card"><span class="selo">03/02 · Quarta, noite</span><h4>1 · Que alegria ir à casa de Deus</h4><p>Salmo 122.1-4 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">07/02 · Domingo, manhã</span><h4>2 · A casa onde Deus habita</h4><p>Salmo 122.1-2 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">07/02 · Domingo, noite</span><h4>3 · Vamos à casa de Deus</h4><p>Salmo 122.1 · Somente 3–5</p></div>
+      <div class="cron-card"><span class="selo">10/02 · Quarta, noite</span><h4>4 · A igreja que ora e reparte</h4><p>Salmo 122.6-9 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">14/02 · Domingo, manhã</span><h4>5 · A primeira igreja</h4><p>Atos 2.42-47 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">14/02 · Domingo, noite</span><h4>6 · Tudo juntos, com alegria</h4><p>Atos 2.44-46 · Somente 3–5</p></div>
+      <div class="cron-card"><span class="selo">17/02 · Quarta, noite</span><h4>7 · A igreja que persevera</h4><p>Atos 2.42 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">21/02 · Domingo, manhã</span><h4>8 · Um só corpo, muitos membros</h4><p>1 Coríntios 12.12-14 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">21/02 · Domingo, noite</span><h4>9 · Cada um tem seu lugar</h4><p>1 Coríntios 12.12 · Somente 3–5</p></div>
+      <div class="cron-card"><span class="selo">24/02 · Quarta, noite</span><h4>10 · Cada um tem uma função</h4><p>1 Coríntios 12.15-27 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">28/02 · Domingo, manhã</span><h4>11 · A igreja é a família de Deus</h4><p>Salmo 122 e 1 Coríntios 12 · 3–5 e 6–10</p></div>
+      <div class="cron-card"><span class="selo">28/02 · Domingo, noite</span><h4>12 · Festa da família de Deus</h4><p>Salmo 122.1 · Somente 3–5</p></div>
+    </div>
+
+    <p class="nota-cron">Total: 12 encontros para a faixa de 3 a 5 anos e 8 encontros para a faixa de 6 a 10 anos, entre os dias 3 e 28 de fevereiro de 2027. O Carnaval (8 e 9/02) não interfere nas aulas.</p>
+  </section>
+
+  <!-- CONCLUSÃO -->
+  <section class="painel" id="painel-conclusao" role="tabpanel">
+    <h2 class="titulo-sec">Conclusão do mês</h2>
+    <p class="sub-sec">Síntese do que as crianças aprendem em fevereiro.</p>
+    <div class="cartao-conclusao">
+      <p>Neste mês de fevereiro, ensinaremos que a igreja não é um prédio, mas uma família. O Salmo 122 mostra a alegria de ir à casa de Deus. Atos 2 mostra como a primeira igreja vivia: perseverando na doutrina, na comunhão, no partir do pão e nas orações. E 1 Coríntios 12 mostra que cada membro importa e que ninguém sobra no corpo de Cristo.</p>
+      <p>As crianças aprenderão que já fazem parte. Não são a igreja do futuro: são a igreja de hoje, com um lugar e uma função na casa do Pai.</p>
+      <p>Cada criança que chega pela primeira vez neste mês precisa encontrar uma sala onde o nome dela é sabido e o lugar dela é guardado. É isso que estamos ensinando na prática, enquanto ensinamos com palavras.</p>
+      <p>Cada voluntário é um instrumento de Deus para que este mês seja cheio de vida, significado e transformação. Que o Senhor continue renovando suas forças e enchendo seus corações de alegria, e que tudo o que foi semeado com amor produza frutos duradouros nas famílias da nossa igreja.</p>
+      <p class="assin-conc">Rondonópolis/MT, janeiro de 2027.</p>
+    </div>
+  </section>
+
+  <!-- MATERIAL -->
+  <section class="painel" id="painel-material" role="tabpanel">
+    <h2 class="titulo-sec">Material de apoio às atividades</h2>
+    <p class="sub-sec">Dois arquivos separados, para o plano continuar leve.</p>
+
+    <div class="cartoes-mat">
+      <div class="cartao-mat">
+        <span class="etq">OPÇÃO A</span>
+        <h3>Folhas de apoio</h3>
+        <p>20 folhas A4 em preto e branco, uma por faixa etária, mais os gabaritos. Usa apenas lápis, lápis de cor e tesoura sem ponta.</p>
+        <a class="btn-mat" href="Material_Opcao_A_Folhas_Fevereiro_2027.html">Abrir as folhas de apoio →</a>
+      </div>
+      <div class="cartao-mat b">
+        <span class="etq">OPÇÃO B</span>
+        <h3>Atividades mão na massa</h3>
+        <p>As 12 atividades com imagem de referência, material quantificado e passo a passo, mais a lista de compras do mês.</p>
+        <a class="btn-mat" href="Material_Opcao_B_Atividades_Fevereiro_2027.html">Abrir as atividades →</a>
+      </div>
+    </div>
+
+    <h3 class="titulo-sec" style="font-size:14px;">Atalhos por aula</h3>
+    <p class="sub-sec" style="font-size:12px;">Cada aula abre direto na folha e na atividade correspondentes.</p>
+    <div class="grade-atalhos">
+      <div class="atalho"><p class="nome">Aula 1</p><p class="data">03/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-1">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-1">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 2</p><p class="data">07/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-2">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-2">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 3</p><p class="data">07/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-3">Folhas</a></div><p class="exc">só 3 a 5 anos</p></div>
+      <div class="atalho"><p class="nome">Aula 4</p><p class="data">10/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-4">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-4">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 5</p><p class="data">14/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-5">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-5">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 6</p><p class="data">14/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-6">Folhas</a></div><p class="exc">só 3 a 5 anos</p></div>
+      <div class="atalho"><p class="nome">Aula 7</p><p class="data">17/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-7">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-7">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 8</p><p class="data">21/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-8">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-8">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 9</p><p class="data">21/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-9">Folhas</a></div><p class="exc">só 3 a 5 anos</p></div>
+      <div class="atalho"><p class="nome">Aula 10</p><p class="data">24/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-10">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-10">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 11</p><p class="data">28/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-11">Folhas</a><a class="a" href="Material_Opcao_B_Atividades_Fevereiro_2027.html#aula-11">Atividade</a></div></div>
+      <div class="atalho"><p class="nome">Aula 12</p><p class="data">28/02</p><div class="links"><a class="f" href="Material_Opcao_A_Folhas_Fevereiro_2027.html#aula-12">Folhas</a></div><p class="exc">só 3 a 5 anos</p></div>
+    </div>
+    <p class="nota-final-mat">Os três arquivos devem ficar na mesma pasta, com os nomes exatos, para os links funcionarem.</p>
+  </section>
+
+  <footer class="rodape">SIB · Ministério Infantil · Segunda Igreja Batista de Rondonópolis/MT</footer>
+</div>
+
+<script>
+function mostrarPainel(chave){
+  document.querySelectorAll('.painel').forEach(function(p){ p.classList.remove('ativo'); });
+  var alvo = document.getElementById('painel-' + chave);
+  if (alvo) alvo.classList.add('ativo');
+  document.querySelectorAll('.abas button').forEach(function(b){
+    var on = b.getAttribute('data-tab') === chave;
+    b.classList.toggle('ativa', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  window.scrollTo(0, 0);
+}
+function mostrarAula(n, suave){
+  n = parseInt(n, 10);
+  document.querySelectorAll('.cartao-aula').forEach(function(c){ c.classList.remove('ativa'); });
+  var alvo = document.getElementById('aula-' + n);
+  if (!alvo) return;
+  alvo.classList.add('ativa');
+  document.querySelectorAll('.btn-aula').forEach(function(b){
+    var on = parseInt(b.getAttribute('data-aula'), 10) === n;
+    b.classList.toggle('ativa', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var topo = alvo.getBoundingClientRect().top + window.pageYOffset - 12;
+  if (suave) {
+    window.scrollTo({ top: topo, behavior: 'smooth' });
+  } else {
+    window.scrollTo(0, topo);
+  }
+}
+function limparImpressao(){
+  document.body.classList.remove('print-aula');
+  document.body.classList.remove('print-cronograma');
+}
+function imprimirAula(){
+  limparImpressao();
+  document.body.classList.add('print-aula');
+  setTimeout(function(){ window.print(); }, 100);
+  setTimeout(limparImpressao, 2500);
+}
+function imprimirCronograma(){
+  limparImpressao();
+  document.body.classList.add('print-cronograma');
+  setTimeout(function(){ window.print(); }, 100);
+  setTimeout(limparImpressao, 2500);
+}
+window.addEventListener('afterprint', limparImpressao);
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.abas button').forEach(function(b){
+    b.addEventListener('click', function(){ mostrarPainel(b.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('.btn-aula').forEach(function(b){
+    b.addEventListener('click', function(){ mostrarAula(b.getAttribute('data-aula'), true); });
+  });
+  mostrarPainel('lideranca');
+  mostrarAula(1, false);
+});
+</script>
+</body>
+</html>
